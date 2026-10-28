@@ -1,2 +1,5 @@
 <Solution>
+  <Folder Name="/backend/">
+    <Project Path="backend/NetSpec.Api/NetSpec.Api.csproj" />
+  </Folder>
 </Solution>
