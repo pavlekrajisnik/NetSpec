@@ -1,1 +1,40 @@
-@NetSpec.Api_HostAddress = http://localhost:5120
+@host = http://localhost:5120
+
+### Registracija → 201 Created + token
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{
+  "firstName": "Marko",
+  "lastName": "Marković",
+  "email": "marko@test.com",
+  "password": "Marko123",
+  "confirmPassword": "Marko123"
+}
+
+### Prijava (ispravna) → 200 OK + token
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "Marko@Test.com",
+  "password": "Marko123"
+}
+
+### Prijava (pogrešna lozinka) → 401 "Pogrešan e-mail ili lozinka."
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "marko@test.com",
+  "password": "pogresna1"
+}
+
+### Prijava (nepostojeći nalog) → 401, ista poruka
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "nema@test.com",
+  "password": "Marko123"
+}

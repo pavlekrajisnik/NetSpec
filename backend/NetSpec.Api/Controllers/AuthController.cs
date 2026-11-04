@@ -4,15 +4,19 @@ using Microsoft.EntityFrameworkCore;
 using NetSpec.Api.Data;
 using NetSpec.Api.Dtos.Auth;
 using NetSpec.Api.Entities;
+using NetSpec.Api.Services;
 
 namespace NetSpec.Api.Controllers;
 
 [ApiController]
 [Route("api/auth")]
-public class AuthController(AppDbContext db, IPasswordHasher<User> passwordHasher) : ControllerBase
+public class AuthController(
+    AppDbContext db,
+    IPasswordHasher<User> passwordHasher,
+    TokenService tokenService) : ControllerBase
 {
     [HttpPost("register")]
-    public async Task<ActionResult<UserResponse>> Register(RegisterRequest request)
+    public async Task<ActionResult<AuthResponse>> Register(RegisterRequest request)
     {
         // E-mail čuvamo malim slovima i bez razmaka (BR-01)
         var email = request.Email.Trim().ToLowerInvariant();
@@ -35,6 +39,43 @@ public class AuthController(AppDbContext db, IPasswordHasher<User> passwordHashe
         db.Users.Add(user);
         await db.SaveChangesAsync();
 
-        return StatusCode(StatusCodes.Status201Created, UserResponse.From(user));
+        // K-01: korisnik je nakon registracije odmah prijavljen
+        var response = new AuthResponse(tokenService.CreateToken(user), UserResponse.From(user));
+        return StatusCode(StatusCodes.Status201Created, response);
+    }
+
+    [HttpPost("login")]
+    public async Task<ActionResult<AuthResponse>> Login(LoginRequest request)
+    {
+        var email = request.Email.Trim().ToLowerInvariant();
+        var user = await db.Users.FirstOrDefaultAsync(u => u.Email == email);
+
+        // K-02: ista poruka i kad nalog ne postoji i kad je lozinka pogrešna
+        if (user is null)
+        {
+            return Unauthorized(new { message = "Pogrešan e-mail ili lozinka." });
+        }
+
+        var result = passwordHasher.VerifyHashedPassword(user, user.PasswordHash, request.Password);
+        if (result == PasswordVerificationResult.Failed)
+        {
+            return Unauthorized(new { message = "Pogrešan e-mail ili lozinka." });
+        }
+
+        // K-02: deaktiviran nalog se ne može prijaviti
+        if (!user.IsActive)
+        {
+            return StatusCode(StatusCodes.Status403Forbidden,
+                new { message = "Nalog je deaktiviran. Obratite se podršci." });
+        }
+
+        // Ako je heš napravljen starijim podešavanjima, obnavljamo ga
+        if (result == PasswordVerificationResult.SuccessRehashNeeded)
+        {
+            user.PasswordHash = passwordHasher.HashPassword(user, request.Password);
+            await db.SaveChangesAsync();
+        }
+
+        return Ok(new AuthResponse(tokenService.CreateToken(user), UserResponse.From(user)));
     }
 }
