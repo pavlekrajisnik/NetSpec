@@ -1,6 +1,9 @@
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.JsonWebTokens;
 using NetSpec.Api.Data;
 using NetSpec.Api.Dtos.Auth;
 using NetSpec.Api.Entities;
@@ -77,5 +80,23 @@ public class AuthController(
         }
 
         return Ok(new AuthResponse(tokenService.CreateToken(user), UserResponse.From(user)));
+    }
+
+    [Authorize]
+    [HttpGet("me")]
+    public async Task<ActionResult<UserResponse>> Me()
+    {
+        // "User" ovdje je prijavljeni korisnik iz tokena (ne entitet User)
+        var userId = int.Parse(User.FindFirstValue(JwtRegisteredClaimNames.Sub)!);
+
+        var user = await db.Users.FindAsync(userId);
+
+        // K-02: server pri zaštićenom zahtjevu provjerava da je nalog i dalje aktivan
+        if (user is null || !user.IsActive)
+        {
+            return Unauthorized();
+        }
+
+        return UserResponse.From(user);
     }
 }

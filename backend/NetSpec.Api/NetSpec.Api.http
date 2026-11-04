@@ -38,3 +38,20 @@ Content-Type: application/json
   "email": "nema@test.com",
   "password": "Marko123"
 }
+
+### Prijava → token se automatski pamti za sljedeći zahtjev
+# @name login
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "marko@test.com",
+  "password": "Marko123"
+}
+
+### Ko sam ja (sa tokenom) → 200 OK
+GET {{host}}/api/auth/me
+Authorization: Bearer {{login.response.body.token}}
+
+### Ko sam ja (bez tokena) → 401 Unauthorized
+GET {{host}}/api/auth/me
