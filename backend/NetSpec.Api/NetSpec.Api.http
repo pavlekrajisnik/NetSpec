@@ -55,3 +55,49 @@ Authorization: Bearer {{login.response.body.token}}
 
 ### Ko sam ja (bez tokena) → 401 Unauthorized
 GET {{host}}/api/auth/me
+
+### ===== K-04: Moj profil =====
+
+### Moj profil → 200
+GET {{host}}/api/account/profile
+Authorization: Bearer {{login.response.body.token}}
+
+### Izmjena profila i adrese → 200
+PUT {{host}}/api/account/profile
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "firstName": "Marko",
+  "lastName": "Marković",
+  "phone": "+387 65 123 456",
+  "addressStreet": "Kralja Petra I 10",
+  "addressCity": "Banja Luka",
+  "addressPostalCode": "78000",
+  "addressCountry": "Bosna i Hercegovina"
+}
+
+### Promjena lozinke (pogrešna trenutna) → 400
+PUT {{host}}/api/account/password
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "currentPassword": "pogresna1",
+  "newPassword": "NovaLozinka1",
+  "confirmNewPassword": "NovaLozinka1"
+}
+
+### Promjena lozinke (ispravna) → 204
+PUT {{host}}/api/account/password
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "currentPassword": "Marko123",
+  "newPassword": "NovaLozinka1",
+  "confirmNewPassword": "NovaLozinka1"
+}
+
+### Profil bez tokena → 401
+GET {{host}}/api/account/profile
