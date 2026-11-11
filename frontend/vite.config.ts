@@ -13,6 +13,15 @@ export default defineConfig({
     tailwindcss(),
     babel({ presets: [reactCompilerPreset()] }),
   ],
+  // Svi zahtjevi na /api idu na .NET backend (isti "origin" → nema CORS problema)
+  server: {
+    proxy: {
+      "/api": {
+        target: "http://localhost:5120",
+        changeOrigin: true,
+      },
+    },
+  },
   resolve: {
     alias: {
       "@": path.resolve(import.meta.dirname, "./src"),
