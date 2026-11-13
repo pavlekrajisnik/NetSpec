@@ -70,17 +70,17 @@ export default function UserDropdown() {
 
         <DropdownMenuSeparator />
 
-        <DropdownMenuItem render={<Link to="/profile" />}>
+        <DropdownMenuItem render={<Link to="/admin/profile" />}>
           <UserCircleIcon className="size-6" />
           {t("editProfile")}
         </DropdownMenuItem>
 
-        <DropdownMenuItem render={<Link to="/profile" />}>
+        <DropdownMenuItem render={<Link to="/admin/profile" />}>
           <GearIcon className="size-6" />
           {t("accountSettings")}
         </DropdownMenuItem>
 
-        <DropdownMenuItem render={<Link to="/profile" />}>
+        <DropdownMenuItem render={<Link to="/admin/profile" />}>
           <InfoCircleIcon className="size-6" />
           {t("support")}
         </DropdownMenuItem>
@@ -147,7 +147,7 @@ export default function UserDropdown() {
 
         <DropdownMenuSeparator />
 
-        <DropdownMenuItem variant="destructive" render={<Link to="/signin" />}>
+        <DropdownMenuItem variant="destructive" render={<Link to="/login" />}>
           <LogOutIcon />
           {t("signOut")}
         </DropdownMenuItem>

@@ -114,7 +114,7 @@ export default function NotificationDropdown() {
           variant="outline"
           size="default"
           nativeButton={false}
-          render={<Link to="/" />}
+          render={<Link to="/admin" />}
           className="mt-3 w-full"
           onClick={() => setIsOpen(false)}
         >

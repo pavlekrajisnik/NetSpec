@@ -36,7 +36,7 @@ export default function SignUp() {
               <p className="text-center text-sm font-normal text-gray-700 sm:text-start dark:text-gray-400">
                 Already have an account?{" "}
                 <Link
-                  to="/signin"
+                  to="/login"
                   className="text-brand-500 hover:text-brand-600 dark:text-brand-400"
                 >
                   Sign In

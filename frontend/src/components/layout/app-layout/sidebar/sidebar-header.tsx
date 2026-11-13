@@ -10,7 +10,7 @@ export default function AppSidebarHeader({
 }: AppSidebarHeaderProps) {
   return (
     <SidebarHeader className="px-5 py-8">
-      <Link to="/">
+      <Link to="/admin">
         {showContent ? (
           <>
             <img

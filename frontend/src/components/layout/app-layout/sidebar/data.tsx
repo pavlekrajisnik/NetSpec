@@ -15,32 +15,32 @@ export const navItems: NavItem[] = [
   {
     icon: <LayoutGridIcon className="size-6" />,
     key: "dashboard",
-    subItems: [{ key: "ecommerceHome", path: "/" }],
+    subItems: [{ key: "ecommerceHome", path: "/admin" }],
   },
   {
     icon: <CalendarIcon className="size-6" />,
     key: "calendar",
-    path: "/calendar",
+    path: "/admin/calendar",
   },
   {
     icon: <UserCircleIcon className="size-6" />,
     key: "userProfile",
-    path: "/profile",
+    path: "/admin/profile",
   },
   {
     key: "forms",
     icon: <ListIcon className="size-6" />,
-    subItems: [{ key: "formElements", path: "/form-elements", pro: false }],
+    subItems: [{ key: "formElements", path: "/admin/form-elements", pro: false }],
   },
   {
     key: "tables",
     icon: <TableIcon className="size-6" />,
-    subItems: [{ key: "basicTables", path: "/basic-tables", pro: false }],
+    subItems: [{ key: "basicTables", path: "/admin/basic-tables", pro: false }],
   },
   {
     key: "pages",
     icon: <PageIcon className="size-6" />,
-    subItems: [{ key: "blankPage", path: "/blank" }],
+    subItems: [{ key: "blankPage", path: "/admin/blank" }],
   },
 ];
 
@@ -49,28 +49,28 @@ export const othersItems: NavItem[] = [
     icon: <PieChartIcon className="size-6" />,
     key: "charts",
     subItems: [
-      { key: "lineChart", path: "/line-chart", pro: false },
-      { key: "barChart", path: "/bar-chart", pro: false },
+      { key: "lineChart", path: "/admin/line-chart", pro: false },
+      { key: "barChart", path: "/admin/bar-chart", pro: false },
     ],
   },
   {
     icon: <BoxIcon className="size-6" />,
     key: "uiElements",
     subItems: [
-      { key: "alerts", path: "/alerts" },
-      { key: "avatar", path: "/avatars" },
-      { key: "badge", path: "/badge" },
-      { key: "buttons", path: "/buttons" },
-      { key: "images", path: "/images" },
-      { key: "videos", path: "/videos" },
+      { key: "alerts", path: "/admin/alerts" },
+      { key: "avatar", path: "/admin/avatars" },
+      { key: "badge", path: "/admin/badge" },
+      { key: "buttons", path: "/admin/buttons" },
+      { key: "images", path: "/admin/images" },
+      { key: "videos", path: "/admin/videos" },
     ],
   },
   {
     icon: <PluginIcon className="size-6" />,
     key: "authentication",
     subItems: [
-      { key: "signIn", path: "/signin", pro: false },
-      { key: "signUp", path: "/signup", pro: false },
+      { key: "signIn", path: "/login", pro: false },
+      { key: "signUp", path: "/register", pro: false },
     ],
   },
 ];

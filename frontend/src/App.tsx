@@ -1,4 +1,5 @@
 import AppLayout from "@/components/layout/app-layout";
+import ShopLayout from "@/components/layout/shop-layout";
 import CalendarPage from "@/pages/main/calendar";
 import EcommercePage from "@/pages/main/dashboard/ecommerce";
 import FormElementsPage from "@/pages/main/forms/form-elements";
@@ -14,47 +15,45 @@ import Badges from "@/pages/others/ui-elements/badges";
 import Buttons from "@/pages/others/ui-elements/buttons";
 import Images from "@/pages/others/ui-elements/images";
 import Videos from "@/pages/others/ui-elements/videos";
+import HomePage from "@/pages/shop/home/page";
 import "flatpickr/dist/flatpickr.css";
 import { Route, Routes } from "react-router";
 
 export default function App() {
   return (
     <Routes>
-      {/* Dashboard Layout */}
-      <Route element={<AppLayout />}>
+      {/* ===== Prodavnica (korisnička strana) ===== */}
+      <Route element={<ShopLayout />}>
+        <Route index element={<HomePage />} />
+      </Route>
+
+      {/* ===== Prijava i registracija ===== */}
+      <Route element={<AuthLayout />}>
+        <Route path="/login" element={<SignInPage />} />
+        <Route path="/register" element={<SignUpPage />} />
+      </Route>
+
+      {/* ===== Admin panel (/admin/...) ===== */}
+      <Route path="/admin" element={<AppLayout />}>
         <Route index element={<EcommercePage />} />
 
-        {/* Others Page */}
-        <Route path="/profile" element={<ProfilePage />} />
-        <Route path="/calendar" element={<CalendarPage />} />
-        <Route path="/blank" element={<BlankPage />} />
-
-        {/* Forms */}
-        <Route path="/form-elements" element={<FormElementsPage />} />
-
-        {/* Tables */}
-        <Route path="/basic-tables" element={<BasicTablesPage />} />
-
-        {/* Ui Elements */}
-        <Route path="/alerts" element={<Alerts />} />
-        <Route path="/avatars" element={<Avatars />} />
-        <Route path="/badge" element={<Badges />} />
-        <Route path="/buttons" element={<Buttons />} />
-        <Route path="/images" element={<Images />} />
-        <Route path="/videos" element={<Videos />} />
-
-        {/* Charts */}
-        <Route path="/line-chart" element={<LineChartPage />} />
-        <Route path="/bar-chart" element={<BarChartPage />} />
+        {/* TailAdmin primjeri – ostaju dok ne napravimo prave admin stranice */}
+        <Route path="profile" element={<ProfilePage />} />
+        <Route path="calendar" element={<CalendarPage />} />
+        <Route path="blank" element={<BlankPage />} />
+        <Route path="form-elements" element={<FormElementsPage />} />
+        <Route path="basic-tables" element={<BasicTablesPage />} />
+        <Route path="alerts" element={<Alerts />} />
+        <Route path="avatars" element={<Avatars />} />
+        <Route path="badge" element={<Badges />} />
+        <Route path="buttons" element={<Buttons />} />
+        <Route path="images" element={<Images />} />
+        <Route path="videos" element={<Videos />} />
+        <Route path="line-chart" element={<LineChartPage />} />
+        <Route path="bar-chart" element={<BarChartPage />} />
       </Route>
 
-      {/* Auth Layout */}
-      <Route element={<AuthLayout />}>
-        <Route path="/signin" element={<SignInPage />} />
-        <Route path="/signup" element={<SignUpPage />} />
-      </Route>
-
-      {/* Fallback Route */}
+      {/* Nepostojeća adresa → 404 */}
       <Route path="*" element={<Error404Page />} />
     </Routes>
   );
