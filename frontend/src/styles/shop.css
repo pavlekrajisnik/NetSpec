@@ -1,0 +1,923 @@
+/* ==========================================================================
+   NetSpec prodavnica – stilovi i animacije (važe samo unutar .shop omotača,
+   pa ne diraju TailAdmin admin panel).
+   Boje i tipografija prate Figma dizajn; ovdje su i svi @keyframes.
+   ========================================================================== */
+
+@layer components {
+  .shop {
+    /* Figma tokeni */
+    --ns-navy: #112860; /* Primary/Biscay */
+    --ns-blue-900: #123c96; /* Biscay/900 */
+    --ns-blue-800: #0e42bf; /* Biscay/800 */
+    --ns-ocean: #1c559d; /* Accent/Ocean */
+    --ns-aqua: #00fff0; /* Accent/Aqua */
+    --ns-star: #ec5800; /* Accent/Persimmon */
+    --ns-white: #fefefe;
+    --ns-ink: #27272a;
+    --ns-body: #52525b;
+    --ns-line: #e4e4e7;
+    --ns-card: #fafafa;
+
+    --ns-font-display:
+      "Prenton RP Ultra Cond", "Sofia Sans Extra Condensed", "Arial Narrow",
+      "Roboto Condensed", sans-serif;
+    --ns-font-body: "Inter Tight", Inter, system-ui, -apple-system, sans-serif;
+
+    /* Krive ubrzanja – jedna "meka" za ulaske i jedna simetrična za prelaze */
+    --ns-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --ns-ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+
+    font-family: var(--ns-font-body);
+    color: var(--ns-ink);
+    background: var(--ns-white);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .shop ::selection {
+    background: var(--ns-aqua);
+    color: var(--ns-navy);
+  }
+
+  .shop :focus-visible {
+    outline: 2px solid var(--ns-blue-800);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* ---------- Tipografija ---------- */
+  .ns-display {
+    font-family: var(--ns-font-display);
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--ns-navy);
+  }
+  .ns-h1 {
+    font-size: clamp(3rem, 6.1vw, 5.5rem); /* 48 → 88px */
+    line-height: 1.05;
+    letter-spacing: 0.027em;
+  }
+  .ns-h2 {
+    font-size: clamp(2.5rem, 4.45vw, 4rem); /* 40 → 64px */
+    line-height: 1.2;
+    letter-spacing: 0.019em;
+  }
+  .ns-h3 {
+    font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+    line-height: 1.15;
+    letter-spacing: 0.02em;
+  }
+  .ns-body {
+    font-size: 1rem;
+    line-height: 1.6;
+    letter-spacing: 0.04em;
+    color: var(--ns-body);
+  }
+  @media (min-width: 1024px) {
+    .ns-body {
+      font-size: 1.125rem; /* 18px */
+      letter-spacing: 0.0667em; /* 1.2px */
+    }
+  }
+
+  /* ---------- Otkrivanje pri skrolu (Reveal) ---------- */
+  [data-reveal] {
+    --reveal-delay: 0ms;
+    transition:
+      opacity 0.9s var(--ns-ease),
+      transform 1.1s var(--ns-ease),
+      filter 0.9s var(--ns-ease);
+    transition-delay: calc(var(--reveal-delay) + var(--i, 0) * 90ms);
+    will-change: transform, opacity;
+  }
+  [data-reveal="up"] {
+    opacity: 0;
+    transform: translate3d(0, 36px, 0);
+  }
+  [data-reveal="fade"] {
+    opacity: 0;
+  }
+  [data-reveal="scale"] {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  [data-reveal="left"] {
+    opacity: 0;
+    transform: translate3d(-48px, 0, 0);
+  }
+  [data-reveal="right"] {
+    opacity: 0;
+    transform: translate3d(48px, 0, 0);
+  }
+  [data-reveal="blur"] {
+    opacity: 0;
+    filter: blur(14px);
+    transform: translate3d(0, 16px, 0);
+  }
+  /* "clip": slika se otkriva kao zavjesa odozdo prema gore.
+     Odsijecamo unutrašnji omotač (.ns-clip), a ne sam element – inače ga
+     IntersectionObserver ne bi "vidio" (element odsječen na nulu se ne računa). */
+  .ns-clip {
+    height: 100%;
+    clip-path: inset(100% 0 0 0 round 12px);
+    transform: translate3d(0, 24px, 0);
+    transition:
+      clip-path 1.2s var(--ns-ease),
+      transform 1.2s var(--ns-ease);
+    transition-delay: calc(var(--reveal-delay) + var(--i, 0) * 90ms);
+  }
+  .is-in > .ns-clip {
+    clip-path: inset(0 0 0 0 round 12px);
+    transform: none;
+  }
+  [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    will-change: auto;
+  }
+
+  /* ---------- Naslov koji "izranja" riječ po riječ ---------- */
+  .ns-word {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    /* malo prostora da se ne odsijeku kvačice na Č, Ć, Š, Ž */
+    padding-top: 0.12em;
+    margin-top: -0.12em;
+  }
+  .ns-word > span {
+    display: inline-block;
+    transform: translate3d(0, 115%, 0) rotate(4deg);
+    transform-origin: 0 100%;
+  }
+  .ns-split.is-in .ns-word > span {
+    animation: ns-word-in 1s var(--ns-ease) both;
+    animation-delay: calc(var(--split-delay, 0ms) + var(--w) * 70ms);
+  }
+  @keyframes ns-word-in {
+    from {
+      transform: translate3d(0, 115%, 0) rotate(4deg);
+    }
+    to {
+      transform: none;
+    }
+  }
+
+  /* Jednostavan ulazak (koristi se u hero slajdu i meniju) */
+  .ns-rise {
+    animation: ns-rise 0.9s var(--ns-ease) both;
+    animation-delay: calc(var(--d, 0ms) + var(--i, 0) * 70ms);
+  }
+  @keyframes ns-rise {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 24px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .ns-fade {
+    animation: ns-fade 0.6s ease both;
+    animation-delay: var(--d, 0ms);
+  }
+  @keyframes ns-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* ---------- Prelaz između stranica ---------- */
+  .ns-page {
+    animation: ns-page-in 0.7s var(--ns-ease) both;
+  }
+  @keyframes ns-page-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .ns-route-bar {
+    transform-origin: 0 50%;
+    animation: ns-route-bar 0.9s var(--ns-ease-io) both;
+  }
+  @keyframes ns-route-bar {
+    0% {
+      transform: scaleX(0);
+      opacity: 1;
+    }
+    70% {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+    100% {
+      transform: scaleX(1);
+      opacity: 0;
+    }
+  }
+
+  /* ---------- Uvodni ekran (loader) ---------- */
+  .ns-loader {
+    transition: clip-path 0.9s var(--ns-ease-io);
+    clip-path: inset(0 0 0 0);
+  }
+  .ns-loader.is-leaving {
+    clip-path: inset(0 0 100% 0);
+  }
+  .ns-loader-letter {
+    display: inline-block;
+    animation: ns-word-in 0.9s var(--ns-ease) both;
+    animation-delay: calc(var(--i) * 55ms);
+  }
+  .ns-loader-bar {
+    transform-origin: 0 50%;
+    animation: ns-loader-bar 1.25s var(--ns-ease-io) 0.15s both;
+  }
+  @keyframes ns-loader-bar {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  /* ---------- Dugmad ---------- */
+  .ns-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: 60px;
+    border: 1px solid transparent;
+    font-weight: 700;
+    font-size: 17px;
+    line-height: 24px;
+    letter-spacing: 0.024em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition:
+      color 0.45s var(--ns-ease),
+      border-color 0.45s var(--ns-ease),
+      transform 0.25s var(--ns-ease),
+      box-shadow 0.45s var(--ns-ease);
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* pozadina koja se "prelije" odozdo na hover */
+  .ns-btn::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--btn-fill);
+    transform: translate3d(0, 101%, 0);
+    transition: transform 0.55s var(--ns-ease);
+  }
+  .ns-btn:active {
+    transform: scale(0.97);
+  }
+  .ns-btn[disabled] {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  .ns-btn-primary {
+    --btn-fill: var(--ns-navy);
+    background: var(--ns-aqua);
+    border-color: var(--ns-aqua);
+    color: var(--ns-navy);
+  }
+  .ns-btn-secondary {
+    --btn-fill: var(--ns-aqua);
+    background: var(--ns-blue-900);
+    border-color: var(--ns-blue-900);
+    color: var(--ns-white);
+  }
+  .ns-btn-outline {
+    --btn-fill: var(--ns-navy);
+    background: transparent;
+    border-color: var(--ns-navy);
+    color: var(--ns-navy);
+  }
+  /* tekst dugmeta se "zarola": gornji izlazi, donji ulazi */
+  .ns-btn-label {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.55s var(--ns-ease);
+  }
+  .ns-btn-label[aria-hidden="true"] {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate3d(-50%, 150%, 0);
+  }
+  @media (hover: hover) {
+    .ns-btn:hover::before {
+      transform: none;
+    }
+    .ns-btn-primary:hover {
+      color: var(--ns-aqua);
+      border-color: var(--ns-navy);
+      box-shadow: 0 14px 30px -12px rgba(17, 40, 96, 0.55);
+    }
+    .ns-btn-secondary:hover {
+      color: var(--ns-navy);
+      border-color: var(--ns-aqua);
+      box-shadow: 0 14px 30px -12px rgba(0, 255, 240, 0.55);
+    }
+    .ns-btn-outline:hover {
+      color: var(--ns-white);
+    }
+    .ns-btn:hover .ns-btn-label:not([aria-hidden="true"]) {
+      transform: translate3d(0, -220%, 0);
+    }
+    .ns-btn:hover .ns-btn-label[aria-hidden="true"] {
+      transform: translate3d(-50%, -50%, 0);
+    }
+  }
+
+  /* Okruglo dugme (strelice slajdera, "otvori", korpa na kartici) */
+  .ns-round {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: 999px;
+    transition:
+      color 0.4s var(--ns-ease),
+      border-color 0.4s var(--ns-ease),
+      transform 0.25s var(--ns-ease),
+      opacity 0.3s ease;
+  }
+  .ns-round::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--round-fill, var(--ns-navy));
+    transform: scale(0);
+    transition: transform 0.5s var(--ns-ease);
+  }
+  .ns-round:active {
+    transform: scale(0.92);
+  }
+  .ns-round[disabled] {
+    opacity: 0.35;
+    pointer-events: none;
+  }
+  @media (hover: hover) {
+    .ns-round:hover::before {
+      transform: scale(1.05);
+    }
+    .ns-round:hover {
+      color: var(--round-hover-color, var(--ns-white));
+      border-color: var(--round-fill, var(--ns-navy));
+    }
+    /* ikonica "izleti" u smjeru strelice i vrati se s druge strane */
+    .ns-round:hover .ns-round-icon {
+      animation: ns-icon-swap 0.55s var(--ns-ease);
+    }
+  }
+  @keyframes ns-icon-swap {
+    0% {
+      transform: translate3d(0, 0, 0);
+      opacity: 1;
+    }
+    45% {
+      transform: translate3d(calc(var(--dx, 0) * 120%), calc(var(--dy, 0) * 120%), 0);
+      opacity: 0;
+    }
+    55% {
+      transform: translate3d(calc(var(--dx, 0) * -120%), calc(var(--dy, 0) * -120%), 0);
+      opacity: 0;
+    }
+    100% {
+      transform: translate3d(0, 0, 0);
+      opacity: 1;
+    }
+  }
+
+  /* Link sa linijom koja se "precrta" pa ponovo iscrta */
+  .ns-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ns-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 1px;
+    background: currentColor;
+    transform-origin: 100% 50%;
+    transition: transform 0.5s var(--ns-ease);
+  }
+  .ns-link-hidden::after {
+    transform: scaleX(0);
+  }
+  @media (hover: hover) {
+    .ns-link:hover::after {
+      animation: ns-underline 0.8s var(--ns-ease);
+    }
+    .ns-link-hidden:hover::after {
+      animation: none;
+      transform: scaleX(1);
+      transform-origin: 0 50%;
+    }
+    .ns-link:hover .ns-link-arrow {
+      transform: translate3d(3px, -3px, 0);
+    }
+  }
+  .ns-link-arrow {
+    transition: transform 0.4s var(--ns-ease);
+  }
+  @keyframes ns-underline {
+    0% {
+      transform: scaleX(1);
+      transform-origin: 100% 50%;
+    }
+    45% {
+      transform: scaleX(0);
+      transform-origin: 100% 50%;
+    }
+    46% {
+      transform: scaleX(0);
+      transform-origin: 0 50%;
+    }
+    100% {
+      transform: scaleX(1);
+      transform-origin: 0 50%;
+    }
+  }
+
+  /* ---------- Beskonačna traka (marquee) ---------- */
+  .ns-marquee {
+    display: flex;
+    overflow: hidden;
+    user-select: none;
+  }
+  .ns-marquee-track {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    min-width: 100%;
+    animation: ns-marquee var(--marquee-duration, 30s) linear infinite;
+    animation-direction: var(--marquee-direction, normal);
+  }
+  .ns-marquee[data-pause="true"]:hover .ns-marquee-track {
+    animation-play-state: paused;
+  }
+  @keyframes ns-marquee {
+    to {
+      transform: translate3d(-100%, 0, 0);
+    }
+  }
+
+  /* ---------- Hero ---------- */
+  .ns-hero-slide {
+    transition:
+      opacity 1.1s var(--ns-ease-io),
+      visibility 0s linear 1.1s;
+    opacity: 0;
+    visibility: hidden;
+  }
+  .ns-hero-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity 1.1s var(--ns-ease-io),
+      visibility 0s;
+  }
+  .ns-hero-device {
+    transition:
+      transform 1.4s var(--ns-ease),
+      opacity 1s var(--ns-ease);
+    transform: translate3d(8%, 6%, 0) scale(0.92);
+    opacity: 0;
+  }
+  .is-active .ns-hero-device {
+    transform: none;
+    opacity: 1;
+    transition-delay: 0.15s;
+  }
+  .ns-float {
+    animation: ns-float 7s ease-in-out infinite;
+  }
+  @keyframes ns-float {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(0, -14px, 0);
+    }
+  }
+  .ns-ring {
+    animation: ns-ring 4.2s var(--ns-ease) infinite;
+    animation-delay: calc(var(--i, 0) * 1.4s);
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+  }
+  @keyframes ns-ring {
+    0% {
+      transform: scale(0.35);
+      opacity: 0;
+    }
+    25% {
+      opacity: 0.7;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 0;
+    }
+  }
+  .ns-dash {
+    stroke-dasharray: 6 14;
+    animation: ns-dash 2.4s linear infinite;
+  }
+  @keyframes ns-dash {
+    to {
+      stroke-dashoffset: -40;
+    }
+  }
+  .ns-led {
+    animation: ns-led 2.6s steps(2, jump-none) infinite;
+    animation-delay: calc(var(--i, 0) * -0.37s);
+  }
+  @keyframes ns-led {
+    0%,
+    60% {
+      opacity: 1;
+    }
+    61%,
+    100% {
+      opacity: 0.25;
+    }
+  }
+  .ns-hero-progress {
+    transform-origin: 0 50%;
+    animation: ns-loader-bar var(--hero-duration, 6500ms) linear both;
+  }
+  .ns-hero:hover .ns-hero-progress,
+  .ns-hero:focus-within .ns-hero-progress {
+    animation-play-state: paused;
+  }
+
+  /* ---------- Kartica proizvoda ---------- */
+  .ns-card-media {
+    transition:
+      transform 0.9s var(--ns-ease),
+      filter 0.9s var(--ns-ease);
+  }
+  .ns-card-shine {
+    background: linear-gradient(
+      105deg,
+      transparent 35%,
+      rgba(255, 255, 255, 0.75) 50%,
+      transparent 65%
+    );
+    transform: translate3d(-120%, 0, 0);
+  }
+  .ns-card-cta {
+    transition:
+      transform 0.5s var(--ns-ease),
+      background-color 0.4s var(--ns-ease);
+  }
+  .ns-card-quick {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+    transition:
+      opacity 0.4s var(--ns-ease),
+      transform 0.5s var(--ns-ease);
+  }
+  @media (hover: hover) {
+    .ns-card:hover .ns-card-media {
+      transform: scale(1.07) translate3d(0, -6px, 0);
+    }
+    .ns-card:hover .ns-card-shine {
+      transform: translate3d(120%, 0, 0);
+      transition: transform 1.1s var(--ns-ease);
+    }
+    .ns-card:hover .ns-card-quick,
+    .ns-card:focus-within .ns-card-quick {
+      opacity: 1;
+      transform: none;
+    }
+    .ns-card:hover .ns-card-title {
+      background-size: 100% 1px;
+    }
+  }
+  /* aktivno dugme (proizvod je u listi želja / poređenju) ostaje vidljivo i bez hovera */
+  .ns-card-quick.is-on {
+    opacity: 1;
+    transform: none;
+  }
+  @media (hover: none) {
+    .ns-card-quick {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .ns-card-title {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0 1px;
+    transition: background-size 0.5s var(--ns-ease);
+  }
+  .ns-card-in {
+    animation: ns-card-in 0.8s var(--ns-ease) both;
+    animation-delay: calc(var(--i, 0) * 70ms);
+  }
+  @keyframes ns-card-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 28px, 0) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .ns-pop {
+    animation: ns-pop 0.5s var(--ns-ease);
+  }
+  @keyframes ns-pop {
+    0% {
+      transform: scale(0.6);
+    }
+    55% {
+      transform: scale(1.18);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  .ns-check-path {
+    stroke-dasharray: 24;
+    stroke-dashoffset: 24;
+    animation: ns-draw 0.45s var(--ns-ease) 0.1s forwards;
+  }
+  @keyframes ns-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  /* ---------- Pločice kategorija ---------- */
+  .ns-tile-media {
+    transition: transform 1.2s var(--ns-ease);
+  }
+  .ns-tile-arrow {
+    transition:
+      transform 0.5s var(--ns-ease),
+      opacity 0.4s ease;
+    transform: translate3d(-8px, 8px, 0);
+    opacity: 0;
+  }
+  .ns-tile-label {
+    transition: transform 0.5s var(--ns-ease);
+  }
+  @media (hover: hover) {
+    .ns-tile:hover .ns-tile-media {
+      transform: scale(1.08);
+    }
+    .ns-tile:hover .ns-tile-arrow {
+      transform: none;
+      opacity: 1;
+    }
+    .ns-tile:hover .ns-tile-label {
+      transform: translate3d(0, -4px, 0);
+    }
+  }
+  @media (hover: none) {
+    .ns-tile-arrow {
+      transform: none;
+      opacity: 1;
+    }
+  }
+  .ns-spin-slow {
+    animation: ns-spin 40s linear infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  @keyframes ns-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* ---------- Tačke sa detaljima (hotspot) ---------- */
+  .ns-hotspot-dot::before,
+  .ns-hotspot-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background: var(--ns-aqua);
+    animation: ns-ping 2.4s var(--ns-ease) infinite;
+  }
+  .ns-hotspot-dot::after {
+    animation-delay: 1.2s;
+  }
+  @keyframes ns-ping {
+    0% {
+      transform: scale(1);
+      opacity: 0.7;
+    }
+    100% {
+      transform: scale(3.2);
+      opacity: 0;
+    }
+  }
+  .ns-hotspot-tip {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.96);
+    transition:
+      opacity 0.3s ease,
+      transform 0.45s var(--ns-ease);
+    pointer-events: none;
+  }
+  .ns-hotspot:hover .ns-hotspot-tip,
+  .ns-hotspot:focus-visible .ns-hotspot-tip,
+  .ns-hotspot[aria-expanded="true"] .ns-hotspot-tip {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ---------- Paneli (meni, pretraga, obavještenje) ---------- */
+  .ns-panel {
+    animation: ns-panel-in 0.55s var(--ns-ease) both;
+    transform-origin: 50% 0;
+  }
+  @keyframes ns-panel-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, -12px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .ns-mobile-menu {
+    animation: ns-menu-in 0.75s var(--ns-ease-io) both;
+  }
+  @keyframes ns-menu-in {
+    from {
+      clip-path: circle(0% at 32px 26px);
+    }
+    to {
+      clip-path: circle(150% at 32px 26px);
+    }
+  }
+  .ns-toast {
+    animation: ns-toast-in 0.6s var(--ns-ease) both;
+  }
+  @keyframes ns-toast-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 24px, 0) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .ns-toast-timer {
+    transform-origin: 0 50%;
+    animation: ns-toast-timer 3.2s linear forwards;
+  }
+  @keyframes ns-toast-timer {
+    from {
+      transform: scaleX(1);
+    }
+    to {
+      transform: scaleX(0);
+    }
+  }
+
+  /* Harmonika: visina se animira preko grid-template-rows (bez mjerenja u JS-u) */
+  .ns-acc-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.6s var(--ns-ease);
+  }
+  .ns-acc-body > div {
+    overflow: hidden;
+    min-height: 0;
+  }
+  .ns-acc[data-open="true"] .ns-acc-body {
+    grid-template-rows: 1fr;
+  }
+  .ns-acc-inner {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+    transition:
+      opacity 0.4s ease,
+      transform 0.6s var(--ns-ease);
+  }
+  .ns-acc[data-open="true"] .ns-acc-inner {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.12s;
+  }
+
+  /* Broj koji se "prevrne" kad se promijeni (količina, korpa) */
+  .ns-tick {
+    display: inline-block;
+    animation: ns-tick 0.4s var(--ns-ease);
+  }
+  @keyframes ns-tick {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 60%, 0);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Traka ocjena koja se popuni kad uđe u ekran */
+  .ns-meter {
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 1.2s var(--ns-ease);
+    transition-delay: calc(var(--i, 0) * 90ms);
+  }
+  .is-in .ns-meter {
+    transform: scaleX(var(--value, 1));
+  }
+
+  /* Veliki natpis u podnožju: slova izranjaju jedno po jedno */
+  .ns-wordmark span {
+    display: inline-block;
+    transform: translate3d(0, 105%, 0);
+    transition: transform 1.2s var(--ns-ease);
+    transition-delay: calc(var(--i) * 60ms);
+  }
+  .ns-wordmark.is-in span {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   Pristupačnost: ko u sistemu uključi "Reduce motion" dobija mirnu verziju –
+   sav sadržaj je odmah vidljiv, bez kretanja.
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .shop *,
+  .shop *::before,
+  .shop *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+  .shop [data-reveal],
+  .shop .ns-clip,
+  .shop .ns-word > span,
+  .shop .ns-wordmark span {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+  }
+  .shop .ns-marquee-track,
+  .shop .ns-float,
+  .shop .ns-ring,
+  .shop .ns-dash,
+  .shop .ns-led,
+  .shop .ns-spin-slow,
+  .shop .ns-hotspot-dot::before,
+  .shop .ns-hotspot-dot::after,
+  .shop .ns-hero-progress {
+    animation: none !important;
+  }
+  .shop .ns-meter {
+    transform: scaleX(var(--value, 1)) !important;
+  }
+}

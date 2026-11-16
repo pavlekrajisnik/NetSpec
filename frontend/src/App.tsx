@@ -15,7 +15,11 @@ import Badges from "@/pages/others/ui-elements/badges";
 import Buttons from "@/pages/others/ui-elements/buttons";
 import Images from "@/pages/others/ui-elements/images";
 import Videos from "@/pages/others/ui-elements/videos";
+import CartPage from "@/pages/shop/cart/page";
+import ComparePage from "@/pages/shop/compare/page";
 import HomePage from "@/pages/shop/home/page";
+import ProductPage from "@/pages/shop/product/page";
+import WishlistPage from "@/pages/shop/wishlist/page";
 import "flatpickr/dist/flatpickr.css";
 import { Route, Routes } from "react-router";
 
@@ -25,6 +29,10 @@ export default function App() {
       {/* ===== Prodavnica (korisnička strana) ===== */}
       <Route element={<ShopLayout />}>
         <Route index element={<HomePage />} />
+        <Route path="products/:slug" element={<ProductPage />} />
+        <Route path="wishlist" element={<WishlistPage />} />
+        <Route path="cart" element={<CartPage />} />
+        <Route path="compare" element={<ComparePage />} />
       </Route>
 
       {/* ===== Prijava i registracija ===== */}

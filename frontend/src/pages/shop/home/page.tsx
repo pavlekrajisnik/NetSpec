@@ -1,18 +1,27 @@
 import { PageMeta } from "@/components/shared/page-meta";
+import { BestSellers } from "./sections/best-sellers";
+import { Categories } from "./sections/categories";
+import { Featured } from "./sections/featured";
+import { Hero } from "./sections/hero";
+import { Promotion } from "./sections/promotion";
+import { Testimonials } from "./sections/testimonials";
+import { TrustBar } from "./sections/trust-bar";
 
-// Privremena početna stranica prodavnice (K-05 dolazi u fazi 3)
+/** Početna stranica prodavnice – redoslijed sekcija prati Figma dizajn. */
 export default function HomePage() {
   return (
     <>
-      <PageMeta title="NetSpec – mrežna oprema" description="Online prodavnica mrežne i telekomunikacione opreme" />
-      <div className="rounded-2xl border border-gray-200 bg-white p-8 dark:border-gray-800 dark:bg-white/3">
-        <h1 className="mb-2 text-2xl font-semibold text-gray-900 dark:text-white">
-          Dobrodošli u NetSpec
-        </h1>
-        <p className="text-gray-600 dark:text-gray-400">
-          Prodavnica je u izradi. Katalog, filteri i poređenje proizvoda dolaze uskoro.
-        </p>
-      </div>
+      <PageMeta
+        title="NetSpec – mrežna i telekomunikaciona oprema"
+        description="Online prodavnica rutera, svičeva, Wi-Fi opreme, optike i kablova."
+      />
+      <Hero />
+      <TrustBar />
+      <BestSellers />
+      <Categories />
+      <Featured />
+      <Promotion />
+      <Testimonials />
     </>
   );
 }

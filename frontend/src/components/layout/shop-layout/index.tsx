@@ -1,39 +1,78 @@
-import { Link, Outlet } from "react-router";
+import { PageLoader } from "@/components/shop/motion/page-loader";
+import { ShopUiProvider } from "@/components/shop/shop-ui-provider";
+import { useCallback, useEffect, useState } from "react";
+import { Outlet, useLocation } from "react-router";
+import { ShopFooter } from "./footer";
+import { ShopHeader } from "./header";
 
-// Privremeni okvir prodavnice. Pravi izgled po Figma dizajnu dolazi u fazi 3.
+const LOADER_KEY = "netspec_intro_seen";
+
+/** Uvodni ekran prikazujemo jednom po posjeti i nikad uz "smanji kretanje". */
+function shouldShowLoader() {
+  try {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+    return sessionStorage.getItem(LOADER_KEY) === null;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Okvir prodavnice: zaglavlje + stranica (<Outlet />) + podnožje.
+ * Ovdje živi i sve što je zajedničko za sve stranice prodavnice:
+ * uvodni ekran, prelaz između stranica i skrol na vrh / na sekciju.
+ */
 export default function ShopLayout() {
+  const { pathname, hash } = useLocation();
+  const [loading, setLoading] = useState(shouldShowLoader);
+  const [ready, setReady] = useState(() => !loading);
+
+  const handleReveal = useCallback(() => {
+    setReady(true);
+    try {
+      sessionStorage.setItem(LOADER_KEY, "1");
+    } catch {
+      // privatni režim pregledača – samo preskačemo pamćenje
+    }
+  }, []);
+  const handleDone = useCallback(() => setLoading(false), []);
+
+  // Nova stranica → skrol na vrh; link tipa "/#kategorije" → glatko do te sekcije
+  useEffect(() => {
+    if (hash) {
+      document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      window.scrollTo({ top: 0 });
+    }
+  }, [pathname, hash]);
+
+  const isHome = pathname === "/";
+
   return (
-    <div className="flex min-h-screen flex-col bg-gray-50 dark:bg-gray-900">
-      <header className="border-b border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
-          <Link to="/" className="text-xl font-semibold text-gray-900 dark:text-white">
-            Net<span className="text-brand-500">Spec</span>
-          </Link>
+    <div className="shop flex min-h-screen flex-col">
+      <ShopUiProvider ready={ready}>
+        <a
+          href="#sadrzaj"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:rounded-full focus:bg-aqua focus:px-5 focus:py-2 focus:font-semibold focus:text-biscay"
+        >
+          Preskoči na sadržaj
+        </a>
 
-          <nav className="flex items-center gap-5 text-sm text-gray-700 dark:text-gray-300">
-            <Link to="/" className="hover:text-brand-500">
-              Početna
-            </Link>
-            <Link to="/login" className="hover:text-brand-500">
-              Prijava
-            </Link>
-            <Link
-              to="/register"
-              className="rounded-lg bg-brand-500 px-4 py-2 text-white hover:bg-brand-600"
-            >
-              Registracija
-            </Link>
-          </nav>
-        </div>
-      </header>
+        {/* key={pathname}: pri promjeni stranice zaglavlje se resetuje (zatvore se meniji) */}
+        <ShopHeader key={`header-${pathname}`} overlay={isHome} />
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
-        <Outlet />
-      </main>
+        {/* tanka linija koja "pretrči" ekran pri svakoj promjeni stranice */}
+        <div key={`bar-${pathname}`} aria-hidden="true" className="ns-route-bar fixed inset-x-0 top-0 z-[55] h-0.5 bg-aqua" />
 
-      <footer className="border-t border-gray-200 py-6 text-center text-sm text-gray-500 dark:border-gray-800">
-        NetSpec · mrežna i telekomunikaciona oprema
-      </footer>
+        {/* key={pathname}: nova stranica dobija novu ulaznu animaciju */}
+        <main id="sadrzaj" key={`page-${pathname}`} className={isHome ? "ns-page flex-1" : "ns-page flex-1 pt-[52px] lg:pt-[88px]"}>
+          <Outlet />
+        </main>
+
+        <ShopFooter />
+
+        {loading && <PageLoader onReveal={handleReveal} onDone={handleDone} />}
+      </ShopUiProvider>
     </div>
   );
 }
