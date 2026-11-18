@@ -8,20 +8,38 @@ import {
   InputGroupButton,
   InputGroupInput,
 } from "@/components/ui/input-group";
+import { useAuth } from "@/contexts";
 import { EyeCloseIcon, EyeIcon } from "@/icons";
+import { ApiError } from "@/lib/api";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
+import { useNavigate } from "react-router";
 import { signUpSchema, type SignUpFormData } from "./schema";
+
+// Imena polja na backendu → imena polja u ovoj formi
+const serverFieldMap: Record<string, keyof SignUpFormData> = {
+  firstName: "fname",
+  lastName: "lname",
+  email: "email",
+  password: "password",
+  confirmPassword: "confirmPassword",
+};
 
 export default function SignUpFormFields() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [serverError, setServerError] = useState("");
+
+  // "register" već postoji u react-hook-form, pa ga ovdje preimenujemo
+  const { register: registerUser } = useAuth();
+  const navigate = useNavigate();
 
   const {
     register,
     handleSubmit,
     control,
+    setError,
     formState: { errors, isSubmitting },
   } = useForm<SignUpFormData>({
     resolver: zodResolver(signUpSchema),
@@ -36,8 +54,45 @@ export default function SignUpFormFields() {
     mode: "onTouched",
   });
 
-  const handleFormSubmit = async (_data: SignUpFormData) => {
-    // handle submit action
+  const handleFormSubmit = async (data: SignUpFormData) => {
+    setServerError("");
+
+    try {
+      await registerUser({
+        firstName: data.fname,
+        lastName: data.lname,
+        email: data.email,
+        password: data.password,
+        confirmPassword: data.confirmPassword,
+      });
+      navigate("/");
+    } catch (error) {
+      if (!(error instanceof ApiError)) {
+        setServerError("Server nije dostupan. Pokušajte ponovo.");
+        return;
+      }
+
+      // Greške po poljima sa servera prikaži ispod odgovarajućih polja
+      let shownOnField = false;
+      for (const [field, messages] of Object.entries(error.fieldErrors)) {
+        const formField = serverFieldMap[field];
+        if (formField) {
+          setError(formField, { message: messages[0] });
+          shownOnField = true;
+        }
+      }
+
+      if (shownOnField) {
+        return;
+      }
+
+      // 409 = email već postoji, pokaži ga ispod polja email
+      if (error.status === 409) {
+        setError("email", { message: error.message });
+      } else {
+        setServerError(error.message);
+      }
+    }
   };
 
   return (
@@ -49,12 +104,12 @@ export default function SignUpFormFields() {
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <Field data-invalid={Boolean(errors.fname)}>
           <FieldLabel className="mb-1.5 block">
-            First Name <span className="text-red-500">*</span>
+            Ime <span className="text-red-500">*</span>
           </FieldLabel>
           <Input
             {...register("fname")}
             type="text"
-            placeholder="Enter your first name"
+            placeholder="Unesite ime"
             aria-invalid={errors.fname ? "true" : undefined}
           />
           <FieldError errors={[errors.fname]} />
@@ -62,12 +117,12 @@ export default function SignUpFormFields() {
 
         <Field data-invalid={Boolean(errors.lname)}>
           <FieldLabel className="mb-1.5 block">
-            Last Name <span className="text-red-500">*</span>
+            Prezime <span className="text-red-500">*</span>
           </FieldLabel>
           <Input
             {...register("lname")}
             type="text"
-            placeholder="Enter your last name"
+            placeholder="Unesite prezime"
             aria-invalid={errors.lname ? "true" : undefined}
           />
           <FieldError errors={[errors.lname]} />
@@ -81,7 +136,7 @@ export default function SignUpFormFields() {
         <Input
           {...register("email")}
           type="email"
-          placeholder="Enter your email"
+          placeholder="info@gmail.com"
           aria-invalid={errors.email ? "true" : undefined}
         />
         <FieldError errors={[errors.email]} />
@@ -89,20 +144,20 @@ export default function SignUpFormFields() {
 
       <Field data-invalid={Boolean(errors.password)}>
         <FieldLabel className="mb-1.5 block">
-          Password <span className="text-red-500">*</span>
+          Lozinka <span className="text-red-500">*</span>
         </FieldLabel>
         <InputGroup>
           <InputGroupInput
             {...register("password")}
             type={showPassword ? "text" : "password"}
-            placeholder="Enter your password"
+            placeholder="Unesite lozinku"
             aria-invalid={errors.password ? "true" : undefined}
           />
           <InputGroupAddon align="inline-end">
             <InputGroupButton
               size="icon-xs"
               onClick={() => setShowPassword((prev) => !prev)}
-              aria-label={showPassword ? "Hide password" : "Show password"}
+              aria-label={showPassword ? "Sakrij lozinku" : "Prikaži lozinku"}
               className="text-gray-500 dark:text-gray-400"
             >
               {showPassword ? (
@@ -118,13 +173,13 @@ export default function SignUpFormFields() {
 
       <Field data-invalid={Boolean(errors.confirmPassword)}>
         <FieldLabel className="mb-1.5 block">
-          Confirm Password <span className="text-red-500">*</span>
+          Potvrdite lozinku <span className="text-red-500">*</span>
         </FieldLabel>
         <InputGroup>
           <InputGroupInput
             {...register("confirmPassword")}
             type={showConfirmPassword ? "text" : "password"}
-            placeholder="Re-enter your password"
+            placeholder="Ponovo unesite lozinku"
             aria-invalid={errors.confirmPassword ? "true" : undefined}
           />
           <InputGroupAddon align="inline-end">
@@ -133,8 +188,8 @@ export default function SignUpFormFields() {
               onClick={() => setShowConfirmPassword((prev) => !prev)}
               aria-label={
                 showConfirmPassword
-                  ? "Hide confirm password"
-                  : "Show confirm password"
+                  ? "Sakrij potvrdu lozinke"
+                  : "Prikaži potvrdu lozinke"
               }
               className="text-gray-500 dark:text-gray-400"
             >
@@ -172,18 +227,24 @@ export default function SignUpFormFields() {
             htmlFor="terms"
             className="inline-block cursor-pointer text-sm font-normal text-gray-500 dark:text-gray-400"
           >
-            By creating an account means you agree to the{" "}
+            Kreiranjem naloga prihvatate{" "}
             <span className="text-gray-800 dark:text-white/90">
-              Terms and Conditions,
+              Uslove korištenja
             </span>{" "}
-            and our{" "}
+            i našu{" "}
             <span className="text-gray-800 dark:text-white">
-              Privacy Policy
+              Politiku privatnosti
             </span>
           </FieldLabel>
           <FieldError errors={[errors.terms]} />
         </div>
       </Field>
+
+      {serverError && (
+        <p className="text-sm text-red-500" role="alert">
+          {serverError}
+        </p>
+      )}
 
       <div>
         <Button
@@ -192,7 +253,7 @@ export default function SignUpFormFields() {
           type="submit"
           disabled={isSubmitting}
         >
-          {isSubmitting ? "Signing Up..." : "Sign Up"}
+          {isSubmitting ? "Registracija..." : "Registruj se"}
         </Button>
       </div>
     </form>

@@ -7,8 +7,8 @@ export interface SignUpHeaderProps {
 }
 
 export default function SignUpHeader({
-  title = "Sign Up",
-  description = "Enter your email and password to sign up!",
+  title = "Registracija",
+  description = "Unesite svoje podatke da napravite nalog.",
   className,
 }: SignUpHeaderProps) {
   return (
