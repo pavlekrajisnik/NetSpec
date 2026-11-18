@@ -8,7 +8,9 @@ import {
   InputGroupButton,
   InputGroupInput,
 } from "@/components/ui/input-group";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
+import { useAuth } from "@/contexts";
+import { ApiError } from "@/lib/api";
 import { EyeCloseIcon, EyeIcon } from "@/icons";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
@@ -17,6 +19,10 @@ import { signInSchema, type SignInFormData } from "./schema";
 
 export default function SignInFormFields() {
   const [showPassword, setShowPassword] = useState(false);
+  const [serverError, setServerError] = useState("");
+
+  const { login } = useAuth();
+  const navigate = useNavigate();
 
   const {
     register,
@@ -33,8 +39,19 @@ export default function SignInFormFields() {
     mode: "onTouched",
   });
 
-  const handleFormSubmit = async (_data: SignInFormData) => {
-    // handle submit action
+  const handleFormSubmit = async (data: SignInFormData) => {
+    setServerError("");
+
+    try {
+      const user = await login({ email: data.email, password: data.password });
+      navigate(user.role === "ADMIN" ? "/admin" : "/");
+    } catch (error) {
+      if (error instanceof ApiError) {
+        setServerError(error.message);
+      } else {
+        setServerError("Server nije dostupan. Pokušajte ponovo.");
+      }
+    }
   };
 
   return (
@@ -58,20 +75,20 @@ export default function SignInFormFields() {
 
       <Field data-invalid={Boolean(errors.password)}>
         <FieldLabel className="mb-1.5 block">
-          Password <span className="text-red-500">*</span>
+          Lozinka <span className="text-red-500">*</span>
         </FieldLabel>
         <InputGroup>
           <InputGroupInput
             {...register("password")}
             type={showPassword ? "text" : "password"}
-            placeholder="Enter your password"
+            placeholder="Unesite lozinku"
             aria-invalid={errors.password ? "true" : undefined}
           />
           <InputGroupAddon align="inline-end">
             <InputGroupButton
               size="icon-xs"
               onClick={() => setShowPassword((prev) => !prev)}
-              aria-label={showPassword ? "Hide password" : "Show password"}
+              aria-label={showPassword ? "Sakrij lozinku" : "Prikaži lozinku"}
               className="text-gray-500 dark:text-gray-400"
             >
               {showPassword ? (
@@ -102,16 +119,22 @@ export default function SignInFormFields() {
             htmlFor="keep-logged-in"
             className="text-theme-sm block cursor-pointer font-normal text-gray-700 dark:text-gray-400"
           >
-            Keep me logged in
+            Zapamti me
           </FieldLabel>
         </Field>
         <Link
           to="/reset-password"
           className="text-sm text-brand-500 hover:text-brand-600 dark:text-brand-400"
         >
-          Forgot password?
+          Zaboravljena lozinka?
         </Link>
       </div>
+
+      {serverError && (
+        <p className="text-sm text-red-500" role="alert">
+          {serverError}
+        </p>
+      )}
 
       <div>
         <Button
@@ -120,7 +143,7 @@ export default function SignInFormFields() {
           type="submit"
           disabled={isSubmitting}
         >
-          {isSubmitting ? "Signing In..." : "Sign In"}
+          {isSubmitting ? "Prijavljivanje..." : "Prijavi se"}
         </Button>
       </div>
     </form>

@@ -4,9 +4,9 @@ export const signInSchema = z.object({
   email: z
     .string()
     .trim()
-    .min(1, "Email is required")
-    .email("Please enter a valid email address"),
-  password: z.string().min(1, "Password is required"),
+    .min(1, "Email je obavezan")
+    .email("Molim Vas unesite svoju email adresu"),
+  password: z.string().min(1, "Lozinka je obavezna"),
   keepLoggedIn: z.boolean().optional(),
 });
 
