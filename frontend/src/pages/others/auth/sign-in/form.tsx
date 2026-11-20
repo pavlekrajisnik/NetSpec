@@ -8,7 +8,7 @@ import {
   InputGroupButton,
   InputGroupInput,
 } from "@/components/ui/input-group";
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { useAuth } from "@/contexts";
 import { ApiError } from "@/lib/api";
 import { EyeCloseIcon, EyeIcon } from "@/icons";
@@ -23,6 +23,11 @@ export default function SignInFormFields() {
 
   const { login } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+
+  // Stranica koju je korisnik htio otvoriti prije nego ga je ProtectedRoute vratio na prijavu
+  const from = (location.state as { from?: { pathname: string } } | null)?.from
+    ?.pathname;
 
   const {
     register,
@@ -44,7 +49,8 @@ export default function SignInFormFields() {
 
     try {
       const user = await login({ email: data.email, password: data.password });
-      navigate(user.role === "ADMIN" ? "/admin" : "/");
+      const fallback = user.role === "ADMIN" ? "/admin" : "/";
+      navigate(from ?? fallback, { replace: true });
     } catch (error) {
       if (error instanceof ApiError) {
         setServerError(error.message);

@@ -1,5 +1,6 @@
 import AppLayout from "@/components/layout/app-layout";
 import ShopLayout from "@/components/layout/shop-layout";
+import ProtectedRoute from "@/components/shared/protected-route";
 import CalendarPage from "@/pages/main/calendar";
 import EcommercePage from "@/pages/main/dashboard/ecommerce";
 import FormElementsPage from "@/pages/main/forms/form-elements";
@@ -41,24 +42,26 @@ export default function App() {
         <Route path="/register" element={<SignUpPage />} />
       </Route>
 
-      {/* ===== Admin panel (/admin/...) ===== */}
-      <Route path="/admin" element={<AppLayout />}>
-        <Route index element={<EcommercePage />} />
+      {/* ===== Admin panel (/admin/...) – samo za administratore ===== */}
+      <Route element={<ProtectedRoute requireAdmin />}>
+        <Route path="/admin" element={<AppLayout />}>
+          <Route index element={<EcommercePage />} />
 
-        {/* TailAdmin primjeri – ostaju dok ne napravimo prave admin stranice */}
-        <Route path="profile" element={<ProfilePage />} />
-        <Route path="calendar" element={<CalendarPage />} />
-        <Route path="blank" element={<BlankPage />} />
-        <Route path="form-elements" element={<FormElementsPage />} />
-        <Route path="basic-tables" element={<BasicTablesPage />} />
-        <Route path="alerts" element={<Alerts />} />
-        <Route path="avatars" element={<Avatars />} />
-        <Route path="badge" element={<Badges />} />
-        <Route path="buttons" element={<Buttons />} />
-        <Route path="images" element={<Images />} />
-        <Route path="videos" element={<Videos />} />
-        <Route path="line-chart" element={<LineChartPage />} />
-        <Route path="bar-chart" element={<BarChartPage />} />
+          {/* TailAdmin primjeri – ostaju dok ne napravimo prave admin stranice */}
+          <Route path="profile" element={<ProfilePage />} />
+          <Route path="calendar" element={<CalendarPage />} />
+          <Route path="blank" element={<BlankPage />} />
+          <Route path="form-elements" element={<FormElementsPage />} />
+          <Route path="basic-tables" element={<BasicTablesPage />} />
+          <Route path="alerts" element={<Alerts />} />
+          <Route path="avatars" element={<Avatars />} />
+          <Route path="badge" element={<Badges />} />
+          <Route path="buttons" element={<Buttons />} />
+          <Route path="images" element={<Images />} />
+          <Route path="videos" element={<Videos />} />
+          <Route path="line-chart" element={<LineChartPage />} />
+          <Route path="bar-chart" element={<BarChartPage />} />
+        </Route>
       </Route>
 
       {/* Nepostojeća adresa → 404 */}
