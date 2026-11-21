@@ -559,7 +559,7 @@ export const reviews: Review[] = [
 
 /** Narudžbe od ovog iznosa imaju besplatnu dostavu. */
 export const FREE_SHIPPING_FROM = 100;
-export const SHIPPING_PRICE = 6;
+export const SHIPPING_PRICE = 5;
 /** Najviše proizvoda koji se mogu porediti odjednom. */
 export const COMPARE_LIMIT = 4;
 

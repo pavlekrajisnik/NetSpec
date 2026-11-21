@@ -20,6 +20,7 @@ import CartPage from "@/pages/shop/cart/page";
 import ComparePage from "@/pages/shop/compare/page";
 import HomePage from "@/pages/shop/home/page";
 import ProductPage from "@/pages/shop/product/page";
+import ShopProfilePage from "@/pages/shop/profile/page";
 import WishlistPage from "@/pages/shop/wishlist/page";
 import "flatpickr/dist/flatpickr.css";
 import { Route, Routes } from "react-router";
@@ -34,6 +35,11 @@ export default function App() {
         <Route path="wishlist" element={<WishlistPage />} />
         <Route path="cart" element={<CartPage />} />
         <Route path="compare" element={<ComparePage />} />
+
+        {/* Profil: samo za prijavljene korisnike */}
+        <Route element={<ProtectedRoute />}>
+          <Route path="profil" element={<ShopProfilePage />} />
+        </Route>
       </Route>
 
       {/* ===== Prijava i registracija ===== */}

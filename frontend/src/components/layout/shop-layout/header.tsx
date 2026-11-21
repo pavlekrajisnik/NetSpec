@@ -146,6 +146,10 @@ export function ShopHeader({ overlay }: ShopHeaderProps) {
                     <p className="text-lg font-semibold text-biscay">Zdravo, {user.firstName}</p>
                     <p className="truncate text-sm text-shop-body">{user.email}</p>
                   </div>
+                  <Link to="/profil" onClick={close} className="ns-link w-max font-semibold text-biscay">
+                    Moj profil
+                    <Icon name="arrow-up-right" size={18} className="ns-link-arrow" />
+                  </Link>
                   {isAdmin && (
                     <Link to="/admin" onClick={close} className="ns-link w-max font-semibold text-biscay">
                       Admin panel

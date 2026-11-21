@@ -97,6 +97,9 @@ export function MobileMenu({ onClose }: MobileMenuProps) {
           {user ? (
             <>
               <p className="text-white/70">Zdravo, {user.firstName}</p>
+              <Link to="/profil" onClick={onClose} className="font-semibold text-aqua underline underline-offset-4">
+                Moj profil
+              </Link>
               {isAdmin && (
                 <Link to="/admin" onClick={onClose} className="font-semibold text-aqua underline underline-offset-4">
                   Admin panel
