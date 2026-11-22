@@ -6,6 +6,7 @@ namespace NetSpec.Api.Data;
 public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
 {
     public DbSet<User> Users => Set<User>();
+    public DbSet<Category> Categories => Set<Category>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -26,13 +27,23 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 
             user.HasIndex(u => u.Email).IsUnique();
         });
+
+        modelBuilder.Entity<Category>(category =>
+        {
+            category.Property(c => c.Name).HasMaxLength(100);
+            category.Property(c => c.Slug).HasMaxLength(120);
+            category.Property(c => c.Icon).HasMaxLength(50);
+
+            category.HasIndex(c => c.Name).IsUnique();
+            category.HasIndex(c => c.Slug).IsUnique();
+        });
     }
 
     public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {
         var now = DateTime.UtcNow;
 
-        foreach (var entry in ChangeTracker.Entries<User>())
+        foreach (var entry in ChangeTracker.Entries<ITimestamped>())
         {
             if (entry.State == EntityState.Added)
             {
