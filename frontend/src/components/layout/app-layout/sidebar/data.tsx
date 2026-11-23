@@ -18,6 +18,11 @@ export const navItems: NavItem[] = [
     subItems: [{ key: "ecommerceHome", path: "/admin" }],
   },
   {
+    icon: <ListIcon className="size-6" />,
+    key: "categories",
+    path: "/admin/categories",
+  },
+  {
     icon: <CalendarIcon className="size-6" />,
     key: "calendar",
     path: "/admin/calendar",
@@ -30,7 +35,9 @@ export const navItems: NavItem[] = [
   {
     key: "forms",
     icon: <ListIcon className="size-6" />,
-    subItems: [{ key: "formElements", path: "/admin/form-elements", pro: false }],
+    subItems: [
+      { key: "formElements", path: "/admin/form-elements", pro: false },
+    ],
   },
   {
     key: "tables",

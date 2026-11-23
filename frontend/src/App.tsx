@@ -2,6 +2,7 @@ import AppLayout from "@/components/layout/app-layout";
 import ShopLayout from "@/components/layout/shop-layout";
 import ProtectedRoute from "@/components/shared/protected-route";
 import CalendarPage from "@/pages/main/calendar";
+import CategoriesPage from "@/pages/main/categories";
 import EcommercePage from "@/pages/main/dashboard/ecommerce";
 import FormElementsPage from "@/pages/main/forms/form-elements";
 import { BlankPage, Error404Page } from "@/pages/main/pages";
@@ -54,6 +55,7 @@ export default function App() {
           <Route index element={<EcommercePage />} />
 
           {/* TailAdmin primjeri – ostaju dok ne napravimo prave admin stranice */}
+          <Route path="categories" element={<CategoriesPage />} />
           <Route path="profile" element={<ProfilePage />} />
           <Route path="calendar" element={<CalendarPage />} />
           <Route path="blank" element={<BlankPage />} />
