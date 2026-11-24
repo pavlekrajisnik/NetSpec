@@ -28,3 +28,22 @@ export interface Manufacturer {
   website: string | null;
   description: string | null;
 }
+
+export type SpecDataType = "NUMBER" | "TEXT" | "BOOLEAN" | "ENUM";
+
+// = SpecificationDefinitionResponse.cs
+export interface SpecificationDefinition {
+  id: number;
+  categoryId: number;
+  name: string;
+  code: string;
+  dataType: SpecDataType;
+  unit: string | null;
+  options: string[];
+  groupName: string | null;
+  isRequired: boolean;
+  isFilterable: boolean;
+  isComparable: boolean;
+  isKey: boolean;
+  sortOrder: number;
+}

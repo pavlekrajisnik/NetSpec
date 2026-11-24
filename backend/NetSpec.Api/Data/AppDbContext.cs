@@ -8,6 +8,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<User> Users => Set<User>();
     public DbSet<Category> Categories => Set<Category>();
     public DbSet<Manufacturer> Manufacturers => Set<Manufacturer>();
+    public DbSet<SpecificationDefinition> SpecificationDefinitions => Set<SpecificationDefinition>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -48,6 +49,24 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 
             manufacturer.HasIndex(m => m.Name).IsUnique();
             manufacturer.HasIndex(m => m.Slug).IsUnique();
+        });
+
+        modelBuilder.Entity<SpecificationDefinition>(definition =>
+        {
+            definition.Property(d => d.Name).HasMaxLength(100);
+            definition.Property(d => d.Code).HasMaxLength(50);
+            definition.Property(d => d.Unit).HasMaxLength(20);
+            definition.Property(d => d.GroupName).HasMaxLength(50);
+            definition.Property(d => d.DataType).HasConversion<string>().HasMaxLength(10);
+
+            // Kod je jedinstven unutar kategorije (ruter i svič smiju imati isti kod)
+            definition.HasIndex(d => new { d.CategoryId, d.Code }).IsUnique();
+
+            // Brisanjem kategorije brišu se i njene definicije atributa
+            definition.HasOne(d => d.Category)
+                .WithMany()
+                .HasForeignKey(d => d.CategoryId)
+                .OnDelete(DeleteBehavior.Cascade);
         });
     }
 

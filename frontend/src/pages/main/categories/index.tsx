@@ -19,6 +19,7 @@ import {
 import { ApiError, apiRequest } from "@/lib/api";
 import type { Category } from "@/types/catalog";
 import { useEffect, useState } from "react";
+import { Link } from "react-router";
 import CategoryDialog from "./category-dialog";
 
 export default function CategoriesPage() {
@@ -178,6 +179,18 @@ export default function CategoriesPage() {
                     </TableCell>
                     <TableCell className="px-4 py-3">
                       <div className="flex justify-end gap-2">
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          render={
+                            <Link
+                              to={`/admin/categories/${category.id}/attributes`}
+                            />
+                          }
+                        >
+                          Atributi
+                        </Button>
                         <Button
                           type="button"
                           variant="outline"

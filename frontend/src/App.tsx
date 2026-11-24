@@ -2,6 +2,7 @@ import AppLayout from "@/components/layout/app-layout";
 import ShopLayout from "@/components/layout/shop-layout";
 import ProtectedRoute from "@/components/shared/protected-route";
 import CalendarPage from "@/pages/main/calendar";
+import CategoryAttributesPage from "@/pages/main/category-attributes";
 import CategoriesPage from "@/pages/main/categories";
 import ManufacturersPage from "@/pages/main/manufacturers";
 import EcommercePage from "@/pages/main/dashboard/ecommerce";
@@ -57,6 +58,10 @@ export default function App() {
 
           {/* TailAdmin primjeri – ostaju dok ne napravimo prave admin stranice */}
           <Route path="categories" element={<CategoriesPage />} />
+          <Route
+            path="categories/:categoryId/attributes"
+            element={<CategoryAttributesPage />}
+          />
           <Route path="manufacturers" element={<ManufacturersPage />} />
           <Route path="profile" element={<ProfilePage />} />
           <Route path="calendar" element={<CalendarPage />} />
