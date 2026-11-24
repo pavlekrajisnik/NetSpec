@@ -18,3 +18,13 @@ export interface CategoryInput {
   icon: string | null;
   sortOrder: number;
 }
+
+// = ManufacturerResponse.cs
+export interface Manufacturer {
+  id: number;
+  name: string;
+  slug: string;
+  logoPath: string | null;
+  website: string | null;
+  description: string | null;
+}

@@ -23,6 +23,11 @@ export const navItems: NavItem[] = [
     path: "/admin/categories",
   },
   {
+    icon: <BoxIcon className="size-6" />,
+    key: "manufacturers",
+    path: "/admin/manufacturers",
+  },
+  {
     icon: <CalendarIcon className="size-6" />,
     key: "calendar",
     path: "/admin/calendar",

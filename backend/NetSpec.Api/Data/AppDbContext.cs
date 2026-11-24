@@ -7,6 +7,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 {
     public DbSet<User> Users => Set<User>();
     public DbSet<Category> Categories => Set<Category>();
+    public DbSet<Manufacturer> Manufacturers => Set<Manufacturer>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -36,6 +37,17 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 
             category.HasIndex(c => c.Name).IsUnique();
             category.HasIndex(c => c.Slug).IsUnique();
+        });
+
+        modelBuilder.Entity<Manufacturer>(manufacturer =>
+        {
+            manufacturer.Property(m => m.Name).HasMaxLength(100);
+            manufacturer.Property(m => m.Slug).HasMaxLength(120);
+            manufacturer.Property(m => m.LogoPath).HasMaxLength(255);
+            manufacturer.Property(m => m.Website).HasMaxLength(255);
+
+            manufacturer.HasIndex(m => m.Name).IsUnique();
+            manufacturer.HasIndex(m => m.Slug).IsUnique();
         });
     }
 
