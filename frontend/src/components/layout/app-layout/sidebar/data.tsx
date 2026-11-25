@@ -18,6 +18,11 @@ export const navItems: NavItem[] = [
     subItems: [{ key: "ecommerceHome", path: "/admin" }],
   },
   {
+    icon: <TableIcon className="size-6" />,
+    key: "products",
+    path: "/admin/products",
+  },
+  {
     icon: <ListIcon className="size-6" />,
     key: "categories",
     path: "/admin/categories",

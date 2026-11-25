@@ -5,6 +5,8 @@ import CalendarPage from "@/pages/main/calendar";
 import CategoryAttributesPage from "@/pages/main/category-attributes";
 import CategoriesPage from "@/pages/main/categories";
 import ManufacturersPage from "@/pages/main/manufacturers";
+import ProductFormPage from "@/pages/main/products/form";
+import ProductsPage from "@/pages/main/products";
 import EcommercePage from "@/pages/main/dashboard/ecommerce";
 import FormElementsPage from "@/pages/main/forms/form-elements";
 import { BlankPage, Error404Page } from "@/pages/main/pages";
@@ -63,6 +65,9 @@ export default function App() {
             element={<CategoryAttributesPage />}
           />
           <Route path="manufacturers" element={<ManufacturersPage />} />
+          <Route path="products" element={<ProductsPage />} />
+          <Route path="products/new" element={<ProductFormPage />} />
+          <Route path="products/:productId" element={<ProductFormPage />} />
           <Route path="profile" element={<ProfilePage />} />
           <Route path="calendar" element={<CalendarPage />} />
           <Route path="blank" element={<BlankPage />} />
