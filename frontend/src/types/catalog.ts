@@ -47,3 +47,64 @@ export interface SpecificationDefinition {
   isKey: boolean;
   sortOrder: number;
 }
+
+export type ProductStatus = "ACTIVE" | "UNAVAILABLE" | "ARCHIVED";
+
+// = ProductListItemResponse.cs
+export interface ProductListItem {
+  id: number;
+  name: string;
+  slug: string;
+  sku: string;
+  categoryId: number;
+  categoryName: string;
+  manufacturerId: number;
+  manufacturerName: string;
+  price: number;
+  status: ProductStatus;
+  isFeatured: boolean;
+  createdAt: string;
+}
+
+// = ProductSpecValueResponse.cs
+export interface ProductSpecValue {
+  definitionId: number;
+  code: string;
+  name: string;
+  dataType: SpecDataType;
+  unit: string | null;
+  groupName: string | null;
+  sortOrder: number;
+  valueNumber: number | null;
+  valueText: string | null;
+  valueBoolean: boolean | null;
+}
+
+// = ProductResponse.cs
+export interface Product {
+  id: number;
+  name: string;
+  slug: string;
+  sku: string;
+  categoryId: number;
+  categoryName: string;
+  manufacturerId: number;
+  manufacturerName: string;
+  shortDescription: string | null;
+  description: string | null;
+  price: number;
+  status: ProductStatus;
+  isFeatured: boolean;
+  specValues: ProductSpecValue[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+// = PagedResponse<T>.cs
+export interface PagedResponse<T> {
+  items: T[];
+  page: number;
+  pageSize: number;
+  totalItems: number;
+  totalPages: number;
+}
