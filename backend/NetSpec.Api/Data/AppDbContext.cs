@@ -9,6 +9,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<Category> Categories => Set<Category>();
     public DbSet<Manufacturer> Manufacturers => Set<Manufacturer>();
     public DbSet<SpecificationDefinition> SpecificationDefinitions => Set<SpecificationDefinition>();
+    public DbSet<Product> Products => Set<Product>();
+    public DbSet<ProductSpecValue> ProductSpecValues => Set<ProductSpecValue>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -66,6 +68,49 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             definition.HasOne(d => d.Category)
                 .WithMany()
                 .HasForeignKey(d => d.CategoryId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<Product>(product =>
+        {
+            product.Property(p => p.Name).HasMaxLength(150);
+            product.Property(p => p.Slug).HasMaxLength(170);
+            product.Property(p => p.Sku).HasMaxLength(50);
+            product.Property(p => p.ShortDescription).HasMaxLength(300);
+            product.Property(p => p.Price).HasPrecision(10, 2);
+            product.Property(p => p.Status).HasConversion<string>().HasMaxLength(15);
+
+            product.HasIndex(p => p.Slug).IsUnique();
+            product.HasIndex(p => p.Sku).IsUnique();
+
+            // Kategorija i proizvođač se ne smiju obrisati dok imaju proizvode
+            product.HasOne(p => p.Category)
+                .WithMany()
+                .HasForeignKey(p => p.CategoryId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            product.HasOne(p => p.Manufacturer)
+                .WithMany()
+                .HasForeignKey(p => p.ManufacturerId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<ProductSpecValue>(value =>
+        {
+            value.Property(v => v.ValueNumber).HasPrecision(12, 3);
+            value.Property(v => v.ValueText).HasMaxLength(255);
+
+            // Jedan proizvod ima najviše jednu vrijednost po atributu
+            value.HasIndex(v => new { v.ProductId, v.DefinitionId }).IsUnique();
+
+            value.HasOne(v => v.Product)
+                .WithMany(p => p.SpecValues)
+                .HasForeignKey(v => v.ProductId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            value.HasOne(v => v.Definition)
+                .WithMany()
+                .HasForeignKey(v => v.DefinitionId)
                 .OnDelete(DeleteBehavior.Cascade);
         });
     }
