@@ -56,6 +56,11 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
     app.MapScalarApiReference();
+
+    // Početni podaci kataloga; upisuju se samo ako je baza prazna (Prilog B)
+    using var scope = app.Services.CreateScope();
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    await DataSeeder.SeedAsync(db, app.Environment.ContentRootPath);
 }
 
 app.UseHttpsRedirection();

@@ -1,0 +1,2129 @@
+{
+  "manufacturers": [
+    {
+      "name": "MikroTik",
+      "slug": "mikrotik",
+      "website": "https://mikrotik.com",
+      "description": "Latvijski proizvođač rutera i switcheva poznat po RouterOS-u."
+    },
+    {
+      "name": "Ubiquiti",
+      "slug": "ubiquiti",
+      "website": "https://ui.com",
+      "description": "UniFi oprema za bežične mreže i upravljanje mrežom."
+    },
+    {
+      "name": "TP-Link",
+      "slug": "tp-link",
+      "website": "https://tp-link.com",
+      "description": "Mrežna oprema za kućnu i poslovnu upotrebu."
+    },
+    {
+      "name": "Cisco",
+      "slug": "cisco",
+      "website": "https://cisco.com",
+      "description": "Mrežna oprema za preduzeća i operatere."
+    },
+    {
+      "name": "Huawei",
+      "slug": "huawei",
+      "website": "https://huawei.com",
+      "description": "Mrežna i optička oprema."
+    },
+    {
+      "name": "Netgear",
+      "slug": "netgear",
+      "website": "https://netgear.com",
+      "description": "Switchevi, ruteri i NAS uređaji."
+    },
+    {
+      "name": "D-Link",
+      "slug": "d-link",
+      "website": "https://dlink.com",
+      "description": "Pristupačna mrežna oprema."
+    },
+    {
+      "name": "NetLink",
+      "slug": "netlink",
+      "website": null,
+      "description": "Pasivna mrežna oprema: kablovi, paneli i rack oprema."
+    }
+  ],
+  "categories": [
+    {
+      "name": "Ruteri",
+      "slug": "ruteri",
+      "icon": "router",
+      "sortOrder": 1,
+      "description": "Kućni i poslovni ruteri, žični i bežični.",
+      "attributes": [
+        {
+          "name": "WAN portovi",
+          "code": "wan_ports",
+          "dataType": "NUMBER",
+          "unit": null,
+          "options": [],
+          "groupName": "Portovi",
+          "isRequired": false,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": true,
+          "sortOrder": 1
+        },
+        {
+          "name": "LAN portovi",
+          "code": "lan_ports",
+          "dataType": "NUMBER",
+          "unit": null,
+          "options": [],
+          "groupName": "Portovi",
+          "isRequired": true,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": true,
+          "sortOrder": 2
+        },
+        {
+          "name": "Wi-Fi standard",
+          "code": "wifi_standard",
+          "dataType": "ENUM",
+          "unit": null,
+          "options": [
+            "Nema",
+            "Wi-Fi 4",
+            "Wi-Fi 5",
+            "Wi-Fi 6",
+            "Wi-Fi 6E"
+          ],
+          "groupName": "Bežično",
+          "isRequired": false,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": true,
+          "sortOrder": 3
+        },
+        {
+          "name": "Propusnost",
+          "code": "throughput",
+          "dataType": "NUMBER",
+          "unit": "Mbps",
+          "options": [],
+          "groupName": "Performanse",
+          "isRequired": false,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": false,
+          "sortOrder": 4
+        },
+        {
+          "name": "VPN podrška",
+          "code": "vpn",
+          "dataType": "BOOLEAN",
+          "unit": null,
+          "options": [],
+          "groupName": "Funkcije",
+          "isRequired": false,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": false,
+          "sortOrder": 5
+        }
+      ],
+      "products": [
+        {
+          "name": "hEX RB750Gr3",
+          "sku": "RT-MT-HEX",
+          "manufacturer": "MikroTik",
+          "price": 69.9,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Žični ruter sa pet gigabitnih portova i RouterOS-om.",
+          "description": null,
+          "specs": {
+            "wan_ports": 1,
+            "lan_ports": 4,
+            "wifi_standard": "Nema",
+            "throughput": 1000,
+            "vpn": true
+          }
+        },
+        {
+          "name": "hAP ax3",
+          "sku": "RT-MT-HAPAX3",
+          "manufacturer": "MikroTik",
+          "price": 139.0,
+          "status": "ACTIVE",
+          "isFeatured": true,
+          "shortDescription": "Wi-Fi 6 ruter za manje kancelarije.",
+          "description": null,
+          "specs": {
+            "wan_ports": 1,
+            "lan_ports": 4,
+            "wifi_standard": "Wi-Fi 6",
+            "throughput": 1000,
+            "vpn": true
+          }
+        },
+        {
+          "name": "Archer AX55",
+          "sku": "RT-TP-AX55",
+          "manufacturer": "TP-Link",
+          "price": 89.9,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Dual-band Wi-Fi 6 ruter za kuću.",
+          "description": null,
+          "specs": {
+            "wan_ports": 1,
+            "lan_ports": 4,
+            "wifi_standard": "Wi-Fi 6",
+            "throughput": 1000,
+            "vpn": false
+          }
+        },
+        {
+          "name": "UniFi Cloud Gateway Ultra",
+          "sku": "RT-UI-UCGU",
+          "manufacturer": "Ubiquiti",
+          "price": 149.0,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Kompaktni gateway sa UniFi kontrolerom.",
+          "description": null,
+          "specs": {
+            "wan_ports": 1,
+            "lan_ports": 4,
+            "wifi_standard": "Nema",
+            "throughput": 1000,
+            "vpn": true
+          }
+        },
+        {
+          "name": "Nighthawk RAX30",
+          "sku": "RT-NG-RAX30",
+          "manufacturer": "Netgear",
+          "price": 129.0,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Wi-Fi 6 ruter sa pojačanim dometom.",
+          "description": null,
+          "specs": {
+            "wan_ports": 1,
+            "lan_ports": 4,
+            "wifi_standard": "Wi-Fi 6",
+            "throughput": 1000,
+            "vpn": false
+          }
+        },
+        {
+          "name": "DIR-825",
+          "sku": "RT-DL-825",
+          "manufacturer": "D-Link",
+          "price": 54.9,
+          "status": "ARCHIVED",
+          "isFeatured": false,
+          "shortDescription": "Osnovni dual-band ruter.",
+          "description": null,
+          "specs": {
+            "wan_ports": 1,
+            "lan_ports": 4,
+            "wifi_standard": "Wi-Fi 4",
+            "throughput": 300,
+            "vpn": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "Switchevi",
+      "slug": "switchevi",
+      "icon": "switch",
+      "sortOrder": 2,
+      "description": "Unmanaged, smart i managed switchevi, sa i bez PoE napajanja.",
+      "attributes": [
+        {
+          "name": "Broj portova",
+          "code": "port_count",
+          "dataType": "NUMBER",
+          "unit": null,
+          "options": [],
+          "groupName": "Portovi",
+          "isRequired": true,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": true,
+          "sortOrder": 1
+        },
+        {
+          "name": "Brzina porta",
+          "code": "port_speed",
+          "dataType": "ENUM",
+          "unit": null,
+          "options": [
+            "100 Mbps",
+            "1 Gbps",
+            "2.5 Gbps",
+            "10 Gbps"
+          ],
+          "groupName": "Portovi",
+          "isRequired": true,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": false,
+          "sortOrder": 2
+        },
+        {
+          "name": "Broj SFP portova",
+          "code": "sfp_ports",
+          "dataType": "NUMBER",
+          "unit": null,
+          "options": [],
+          "groupName": "Portovi",
+          "isRequired": false,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": true,
+          "sortOrder": 3
+        },
+        {
+          "name": "PoE podrška",
+          "code": "poe",
+          "dataType": "BOOLEAN",
+          "unit": null,
+          "options": [],
+          "groupName": "Napajanje",
+          "isRequired": true,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": true,
+          "sortOrder": 4
+        },
+        {
+          "name": "PoE budžet",
+          "code": "poe_budget",
+          "dataType": "NUMBER",
+          "unit": "W",
+          "options": [],
+          "groupName": "Napajanje",
+          "isRequired": false,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": false,
+          "sortOrder": 5
+        },
+        {
+          "name": "Tip upravljanja",
+          "code": "management",
+          "dataType": "ENUM",
+          "unit": null,
+          "options": [
+            "Unmanaged",
+            "Smart",
+            "Managed L2",
+            "Managed L3"
+          ],
+          "groupName": "Upravljanje",
+          "isRequired": true,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": false,
+          "sortOrder": 6
+        }
+      ],
+      "products": [
+        {
+          "name": "CRS326-24G-2S+",
+          "sku": "SW-MT-CRS326",
+          "manufacturer": "MikroTik",
+          "price": 189.0,
+          "status": "ACTIVE",
+          "isFeatured": true,
+          "shortDescription": "Managed switch sa 24 gigabitna porta i dva SFP+ porta.",
+          "description": null,
+          "specs": {
+            "port_count": 24,
+            "port_speed": "1 Gbps",
+            "sfp_ports": 2,
+            "poe": false,
+            "management": "Managed L3"
+          }
+        },
+        {
+          "name": "CSS610-8G-2S+",
+          "sku": "SW-MT-CSS610",
+          "manufacturer": "MikroTik",
+          "price": 109.0,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Smart switch sa osam gigabitnih i dva SFP+ porta.",
+          "description": null,
+          "specs": {
+            "port_count": 8,
+            "port_speed": "1 Gbps",
+            "sfp_ports": 2,
+            "poe": false,
+            "management": "Smart"
+          }
+        },
+        {
+          "name": "TL-SG108",
+          "sku": "SW-TP-SG108",
+          "manufacturer": "TP-Link",
+          "price": 21.9,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Osnovni gigabitni switch sa osam portova.",
+          "description": null,
+          "specs": {
+            "port_count": 8,
+            "port_speed": "1 Gbps",
+            "sfp_ports": 0,
+            "poe": false,
+            "management": "Unmanaged"
+          }
+        },
+        {
+          "name": "TL-SG1218MPE",
+          "sku": "SW-TP-SG1218",
+          "manufacturer": "TP-Link",
+          "price": 159.0,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "PoE+ switch sa šesnaest portova i 192 W budžeta.",
+          "description": null,
+          "specs": {
+            "port_count": 16,
+            "port_speed": "1 Gbps",
+            "sfp_ports": 2,
+            "poe": true,
+            "poe_budget": 192,
+            "management": "Smart"
+          }
+        },
+        {
+          "name": "USW-Lite-16-PoE",
+          "sku": "SW-UI-L16POE",
+          "manufacturer": "Ubiquiti",
+          "price": 199.0,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "UniFi switch sa osam PoE+ portova.",
+          "description": null,
+          "specs": {
+            "port_count": 16,
+            "port_speed": "1 Gbps",
+            "sfp_ports": 0,
+            "poe": true,
+            "poe_budget": 45,
+            "management": "Managed L2"
+          }
+        },
+        {
+          "name": "USW-Pro-24-PoE",
+          "sku": "SW-UI-P24POE",
+          "manufacturer": "Ubiquiti",
+          "price": 699.0,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Profesionalni L3 switch sa 400 W PoE budžeta.",
+          "description": null,
+          "specs": {
+            "port_count": 24,
+            "port_speed": "1 Gbps",
+            "sfp_ports": 2,
+            "poe": true,
+            "poe_budget": 400,
+            "management": "Managed L3"
+          }
+        },
+        {
+          "name": "GS308",
+          "sku": "SW-NG-GS308",
+          "manufacturer": "Netgear",
+          "price": 24.9,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Metalno kućište, osam gigabitnih portova.",
+          "description": null,
+          "specs": {
+            "port_count": 8,
+            "port_speed": "1 Gbps",
+            "sfp_ports": 0,
+            "poe": false,
+            "management": "Unmanaged"
+          }
+        },
+        {
+          "name": "Catalyst C1000-24T",
+          "sku": "SW-CS-C100024",
+          "manufacturer": "Cisco",
+          "price": 749.0,
+          "status": "UNAVAILABLE",
+          "isFeatured": false,
+          "shortDescription": "Managed switch za preduzeća sa četiri SFP porta.",
+          "description": null,
+          "specs": {
+            "port_count": 24,
+            "port_speed": "1 Gbps",
+            "sfp_ports": 4,
+            "poe": false,
+            "management": "Managed L2"
+          }
+        },
+        {
+          "name": "DGS-1210-28",
+          "sku": "SW-DL-121028",
+          "manufacturer": "D-Link",
+          "price": 189.0,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Smart switch sa 24 gigabitna i četiri kombo porta.",
+          "description": null,
+          "specs": {
+            "port_count": 28,
+            "port_speed": "1 Gbps",
+            "sfp_ports": 4,
+            "poe": false,
+            "management": "Smart"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Access pointi",
+      "slug": "access-pointi",
+      "icon": "wifi",
+      "sortOrder": 3,
+      "description": "Plafonski, zidni i outdoor access pointi te mesh sistemi.",
+      "attributes": [
+        {
+          "name": "Wi-Fi standard",
+          "code": "wifi_standard",
+          "dataType": "ENUM",
+          "unit": null,
+          "options": [
+            "Wi-Fi 5",
+            "Wi-Fi 6",
+            "Wi-Fi 6E",
+            "Wi-Fi 7"
+          ],
+          "groupName": "Bežično",
+          "isRequired": true,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": true,
+          "sortOrder": 1
+        },
+        {
+          "name": "Opsezi",
+          "code": "bands",
+          "dataType": "ENUM",
+          "unit": null,
+          "options": [
+            "Single-band",
+            "Dual-band",
+            "Tri-band"
+          ],
+          "groupName": "Bežično",
+          "isRequired": true,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": false,
+          "sortOrder": 2
+        },
+        {
+          "name": "Maksimalna brzina",
+          "code": "max_speed",
+          "dataType": "NUMBER",
+          "unit": "Mbps",
+          "options": [],
+          "groupName": "Performanse",
+          "isRequired": false,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": true,
+          "sortOrder": 3
+        },
+        {
+          "name": "PoE napajanje",
+          "code": "poe",
+          "dataType": "BOOLEAN",
+          "unit": null,
+          "options": [],
+          "groupName": "Napajanje",
+          "isRequired": false,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": true,
+          "sortOrder": 4
+        },
+        {
+          "name": "Montaža",
+          "code": "mount",
+          "dataType": "ENUM",
+          "unit": null,
+          "options": [
+            "Plafonski",
+            "Zidni",
+            "Outdoor"
+          ],
+          "groupName": "Montaža",
+          "isRequired": false,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": false,
+          "sortOrder": 5
+        }
+      ],
+      "products": [
+        {
+          "name": "UniFi U6 Lite",
+          "sku": "AP-UI-U6LITE",
+          "manufacturer": "Ubiquiti",
+          "price": 99.0,
+          "status": "ACTIVE",
+          "isFeatured": true,
+          "shortDescription": "Kompaktni Wi-Fi 6 AP za kancelarije.",
+          "description": null,
+          "specs": {
+            "wifi_standard": "Wi-Fi 6",
+            "bands": "Dual-band",
+            "max_speed": 1500,
+            "poe": true,
+            "mount": "Plafonski"
+          }
+        },
+        {
+          "name": "UniFi U6 Pro",
+          "sku": "AP-UI-U6PRO",
+          "manufacturer": "Ubiquiti",
+          "price": 159.0,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Wi-Fi 6 AP za gušće okruženje.",
+          "description": null,
+          "specs": {
+            "wifi_standard": "Wi-Fi 6",
+            "bands": "Dual-band",
+            "max_speed": 4800,
+            "poe": true,
+            "mount": "Plafonski"
+          }
+        },
+        {
+          "name": "UniFi U7 Outdoor",
+          "sku": "AP-UI-U7OUT",
+          "manufacturer": "Ubiquiti",
+          "price": 229.0,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Outdoor AP otporan na vremenske uslove.",
+          "description": null,
+          "specs": {
+            "wifi_standard": "Wi-Fi 7",
+            "bands": "Tri-band",
+            "max_speed": 5700,
+            "poe": true,
+            "mount": "Outdoor"
+          }
+        },
+        {
+          "name": "EAP610",
+          "sku": "AP-TP-EAP610",
+          "manufacturer": "TP-Link",
+          "price": 79.9,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Omada Wi-Fi 6 plafonski AP.",
+          "description": null,
+          "specs": {
+            "wifi_standard": "Wi-Fi 6",
+            "bands": "Dual-band",
+            "max_speed": 1800,
+            "poe": true,
+            "mount": "Plafonski"
+          }
+        },
+        {
+          "name": "EAP225-Wall",
+          "sku": "AP-TP-EAP225W",
+          "manufacturer": "TP-Link",
+          "price": 54.9,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Zidni AP sa dodatnim portovima.",
+          "description": null,
+          "specs": {
+            "wifi_standard": "Wi-Fi 5",
+            "bands": "Dual-band",
+            "max_speed": 1200,
+            "poe": true,
+            "mount": "Zidni"
+          }
+        },
+        {
+          "name": "cAP ax",
+          "sku": "AP-MT-CAPAX",
+          "manufacturer": "MikroTik",
+          "price": 119.0,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Plafonski AP sa RouterOS-om.",
+          "description": null,
+          "specs": {
+            "wifi_standard": "Wi-Fi 6",
+            "bands": "Dual-band",
+            "max_speed": 1800,
+            "poe": true,
+            "mount": "Plafonski"
+          }
+        },
+        {
+          "name": "WAX220",
+          "sku": "AP-NG-WAX220",
+          "manufacturer": "Netgear",
+          "price": 129.0,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "AP bez pretplate za upravljanje.",
+          "description": null,
+          "specs": {
+            "wifi_standard": "Wi-Fi 6",
+            "bands": "Dual-band",
+            "max_speed": 4200,
+            "poe": true,
+            "mount": "Plafonski"
+          }
+        },
+        {
+          "name": "AirEngine 5761-21",
+          "sku": "AP-HW-AE5761",
+          "manufacturer": "Huawei",
+          "price": 199.0,
+          "status": "UNAVAILABLE",
+          "isFeatured": false,
+          "shortDescription": "Poslovni AP za srednja preduzeća.",
+          "description": null,
+          "specs": {
+            "wifi_standard": "Wi-Fi 6",
+            "bands": "Dual-band",
+            "max_speed": 2975,
+            "poe": true,
+            "mount": "Plafonski"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Firewall uređaji",
+      "slug": "firewall-uredjaji",
+      "icon": "shield",
+      "sortOrder": 4,
+      "description": "Hardverski firewall i UTM uređaji za mala i srednja preduzeća.",
+      "attributes": [
+        {
+          "name": "Propusnost",
+          "code": "throughput",
+          "dataType": "NUMBER",
+          "unit": "Mbps",
+          "options": [],
+          "groupName": "Performanse",
+          "isRequired": true,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": true,
+          "sortOrder": 1
+        },
+        {
+          "name": "VPN tuneli",
+          "code": "vpn_tunnels",
+          "dataType": "NUMBER",
+          "unit": null,
+          "options": [],
+          "groupName": "Funkcije",
+          "isRequired": false,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": true,
+          "sortOrder": 2
+        },
+        {
+          "name": "Broj portova",
+          "code": "ports",
+          "dataType": "NUMBER",
+          "unit": null,
+          "options": [],
+          "groupName": "Portovi",
+          "isRequired": true,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": true,
+          "sortOrder": 3
+        },
+        {
+          "name": "UTM funkcije",
+          "code": "utm",
+          "dataType": "BOOLEAN",
+          "unit": null,
+          "options": [],
+          "groupName": "Funkcije",
+          "isRequired": false,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": false,
+          "sortOrder": 4
+        }
+      ],
+      "products": [
+        {
+          "name": "hEX S",
+          "sku": "FW-MT-HEXS",
+          "manufacturer": "MikroTik",
+          "price": 79.9,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Ruter sa firewall funkcijama i SFP portom.",
+          "description": null,
+          "specs": {
+            "throughput": 1000,
+            "vpn_tunnels": 50,
+            "ports": 5,
+            "utm": false
+          }
+        },
+        {
+          "name": "RB5009UG+S+IN",
+          "sku": "FW-MT-RB5009",
+          "manufacturer": "MikroTik",
+          "price": 249.0,
+          "status": "ACTIVE",
+          "isFeatured": true,
+          "shortDescription": "Snažan uređaj za rub mreže.",
+          "description": null,
+          "specs": {
+            "throughput": 2500,
+            "vpn_tunnels": 200,
+            "ports": 8,
+            "utm": false
+          }
+        },
+        {
+          "name": "UniFi Gateway Max",
+          "sku": "FW-UI-UXGMAX",
+          "manufacturer": "Ubiquiti",
+          "price": 199.0,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Gateway sa IDS/IPS zaštitom.",
+          "description": null,
+          "specs": {
+            "throughput": 1000,
+            "vpn_tunnels": 100,
+            "ports": 5,
+            "utm": true
+          }
+        },
+        {
+          "name": "ER605",
+          "sku": "FW-TP-ER605",
+          "manufacturer": "TP-Link",
+          "price": 59.9,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Omada VPN ruter za male mreže.",
+          "description": null,
+          "specs": {
+            "throughput": 1000,
+            "vpn_tunnels": 50,
+            "ports": 5,
+            "utm": false
+          }
+        },
+        {
+          "name": "Meraki MX67",
+          "sku": "FW-CS-MX67",
+          "manufacturer": "Cisco",
+          "price": 549.0,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Upravljani firewall iz oblaka.",
+          "description": null,
+          "specs": {
+            "throughput": 450,
+            "vpn_tunnels": 50,
+            "ports": 5,
+            "utm": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mrežne kartice",
+      "slug": "mrezne-kartice",
+      "icon": "card",
+      "sortOrder": 5,
+      "description": "PCIe i USB mrežni adapteri, žični i bežični.",
+      "attributes": [
+        {
+          "name": "Priključak",
+          "code": "interface",
+          "dataType": "ENUM",
+          "unit": null,
+          "options": [
+            "PCIe",
+            "USB 3.0",
+            "USB-C"
+          ],
+          "groupName": "Priključak",
+          "isRequired": true,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": true,
+          "sortOrder": 1
+        },
+        {
+          "name": "Brzina",
+          "code": "speed",
+          "dataType": "ENUM",
+          "unit": null,
+          "options": [
+            "1 Gbps",
+            "2.5 Gbps",
+            "10 Gbps"
+          ],
+          "groupName": "Performanse",
+          "isRequired": true,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": true,
+          "sortOrder": 2
+        },
+        {
+          "name": "Broj portova",
+          "code": "ports",
+          "dataType": "NUMBER",
+          "unit": null,
+          "options": [],
+          "groupName": "Portovi",
+          "isRequired": false,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": false,
+          "sortOrder": 3
+        },
+        {
+          "name": "Bežična",
+          "code": "wifi",
+          "dataType": "BOOLEAN",
+          "unit": null,
+          "options": [],
+          "groupName": "Bežično",
+          "isRequired": false,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": true,
+          "sortOrder": 4
+        }
+      ],
+      "products": [
+        {
+          "name": "TX401 10G PCIe",
+          "sku": "NC-TP-TX401",
+          "manufacturer": "TP-Link",
+          "price": 89.9,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "PCIe kartica sa 10G bakarnim portom.",
+          "description": null,
+          "specs": {
+            "interface": "PCIe",
+            "speed": "10 Gbps",
+            "ports": 1,
+            "wifi": false
+          }
+        },
+        {
+          "name": "TX201 2.5G PCIe",
+          "sku": "NC-TP-TX201",
+          "manufacturer": "TP-Link",
+          "price": 24.9,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Jeftina 2.5G kartica za desktop.",
+          "description": null,
+          "specs": {
+            "interface": "PCIe",
+            "speed": "2.5 Gbps",
+            "ports": 1,
+            "wifi": false
+          }
+        },
+        {
+          "name": "Archer TX20E Wi-Fi 6",
+          "sku": "NC-TP-TX20E",
+          "manufacturer": "TP-Link",
+          "price": 34.9,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Wi-Fi 6 PCIe kartica sa Bluetooth-om.",
+          "description": null,
+          "specs": {
+            "interface": "PCIe",
+            "speed": "1 Gbps",
+            "ports": 0,
+            "wifi": true
+          }
+        },
+        {
+          "name": "UE300 USB 3.0",
+          "sku": "NC-TP-UE300",
+          "manufacturer": "TP-Link",
+          "price": 14.9,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "USB gigabitni adapter za laptop.",
+          "description": null,
+          "specs": {
+            "interface": "USB 3.0",
+            "speed": "1 Gbps",
+            "ports": 1,
+            "wifi": false
+          }
+        },
+        {
+          "name": "GS-310 USB-C",
+          "sku": "NC-NL-GS310",
+          "manufacturer": "NetLink",
+          "price": 19.9,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "USB-C mrežni adapter sa aluminijskim kućištem.",
+          "description": null,
+          "specs": {
+            "interface": "USB-C",
+            "speed": "1 Gbps",
+            "ports": 1,
+            "wifi": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "SFP i SFP+ moduli",
+      "slug": "sfp-moduli",
+      "icon": "module",
+      "sortOrder": 6,
+      "description": "Optički i bakarni moduli za switcheve i rutere.",
+      "attributes": [
+        {
+          "name": "Tip modula",
+          "code": "module_type",
+          "dataType": "ENUM",
+          "unit": null,
+          "options": [
+            "SFP",
+            "SFP+",
+            "SFP28"
+          ],
+          "groupName": "Modul",
+          "isRequired": true,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": true,
+          "sortOrder": 1
+        },
+        {
+          "name": "Brzina",
+          "code": "speed",
+          "dataType": "ENUM",
+          "unit": null,
+          "options": [
+            "1 Gbps",
+            "10 Gbps",
+            "25 Gbps"
+          ],
+          "groupName": "Performanse",
+          "isRequired": true,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": true,
+          "sortOrder": 2
+        },
+        {
+          "name": "Domet",
+          "code": "distance",
+          "dataType": "NUMBER",
+          "unit": "km",
+          "options": [],
+          "groupName": "Optika",
+          "isRequired": false,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": true,
+          "sortOrder": 3
+        },
+        {
+          "name": "Talasna dužina",
+          "code": "wavelength",
+          "dataType": "NUMBER",
+          "unit": "nm",
+          "options": [],
+          "groupName": "Optika",
+          "isRequired": false,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": false,
+          "sortOrder": 4
+        },
+        {
+          "name": "Konektor",
+          "code": "connector",
+          "dataType": "ENUM",
+          "unit": null,
+          "options": [
+            "LC",
+            "RJ45",
+            "SC"
+          ],
+          "groupName": "Modul",
+          "isRequired": false,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": false,
+          "sortOrder": 5
+        }
+      ],
+      "products": [
+        {
+          "name": "S-31DLC20D",
+          "sku": "SFP-MT-31DLC20",
+          "manufacturer": "MikroTik",
+          "price": 29.9,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Singlemode SFP modul dometa 20 km.",
+          "description": null,
+          "specs": {
+            "module_type": "SFP",
+            "speed": "1 Gbps",
+            "distance": 20,
+            "wavelength": 1310,
+            "connector": "LC"
+          }
+        },
+        {
+          "name": "S+31DLC10D",
+          "sku": "SFP-MT-S31DLC10",
+          "manufacturer": "MikroTik",
+          "price": 44.9,
+          "status": "ACTIVE",
+          "isFeatured": true,
+          "shortDescription": "SFP+ modul za 10G linkove do 10 km.",
+          "description": null,
+          "specs": {
+            "module_type": "SFP+",
+            "speed": "10 Gbps",
+            "distance": 10,
+            "wavelength": 1310,
+            "connector": "LC"
+          }
+        },
+        {
+          "name": "S-RJ01",
+          "sku": "SFP-MT-RJ01",
+          "manufacturer": "MikroTik",
+          "price": 24.9,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "SFP modul sa RJ45 konektorom.",
+          "description": null,
+          "specs": {
+            "module_type": "SFP",
+            "speed": "1 Gbps",
+            "distance": 0.1,
+            "wavelength": 0,
+            "connector": "RJ45"
+          }
+        },
+        {
+          "name": "UF-MM-10G",
+          "sku": "SFP-UI-MM10G",
+          "manufacturer": "Ubiquiti",
+          "price": 39.0,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Multimode SFP+ modul za kratke linkove.",
+          "description": null,
+          "specs": {
+            "module_type": "SFP+",
+            "speed": "10 Gbps",
+            "distance": 0.3,
+            "wavelength": 850,
+            "connector": "LC"
+          }
+        },
+        {
+          "name": "UF-SM-10G-S",
+          "sku": "SFP-UI-SM10GS",
+          "manufacturer": "Ubiquiti",
+          "price": 45.0,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Singlemode SFP+ modul, BiDi par.",
+          "description": null,
+          "specs": {
+            "module_type": "SFP+",
+            "speed": "10 Gbps",
+            "distance": 10,
+            "wavelength": 1310,
+            "connector": "LC"
+          }
+        },
+        {
+          "name": "TL-SM5310-T",
+          "sku": "SFP-TP-SM5310T",
+          "manufacturer": "TP-Link",
+          "price": 79.9,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "10G bakarni SFP+ modul.",
+          "description": null,
+          "specs": {
+            "module_type": "SFP+",
+            "speed": "10 Gbps",
+            "distance": 0.03,
+            "wavelength": 0,
+            "connector": "RJ45"
+          }
+        },
+        {
+          "name": "MA-SFP-1GB-LX10",
+          "sku": "SFP-CS-1GBLX10",
+          "manufacturer": "Cisco",
+          "price": 119.0,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Originalni Cisco SFP modul.",
+          "description": null,
+          "specs": {
+            "module_type": "SFP",
+            "speed": "1 Gbps",
+            "distance": 10,
+            "wavelength": 1310,
+            "connector": "LC"
+          }
+        },
+        {
+          "name": "eSFP-25G-SR",
+          "sku": "SFP-HW-25GSR",
+          "manufacturer": "Huawei",
+          "price": 149.0,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "25G modul za data centar.",
+          "description": null,
+          "specs": {
+            "module_type": "SFP28",
+            "speed": "25 Gbps",
+            "distance": 0.1,
+            "wavelength": 850,
+            "connector": "LC"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Optička oprema",
+      "slug": "opticka-oprema",
+      "icon": "fiber",
+      "sortOrder": 7,
+      "description": "Optički patch kablovi, adapteri, konverteri i razdjelnici.",
+      "attributes": [
+        {
+          "name": "Vrsta",
+          "code": "product_type",
+          "dataType": "ENUM",
+          "unit": null,
+          "options": [
+            "Patch kabl",
+            "Adapter",
+            "Medija konverter",
+            "Razdjelnik"
+          ],
+          "groupName": "Osnovno",
+          "isRequired": true,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": true,
+          "sortOrder": 1
+        },
+        {
+          "name": "Tip vlakna",
+          "code": "fiber_type",
+          "dataType": "ENUM",
+          "unit": null,
+          "options": [
+            "Singlemode",
+            "Multimode"
+          ],
+          "groupName": "Optika",
+          "isRequired": false,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": true,
+          "sortOrder": 2
+        },
+        {
+          "name": "Dužina",
+          "code": "length",
+          "dataType": "NUMBER",
+          "unit": "m",
+          "options": [],
+          "groupName": "Dimenzije",
+          "isRequired": false,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": true,
+          "sortOrder": 3
+        },
+        {
+          "name": "Konektori",
+          "code": "connector",
+          "dataType": "ENUM",
+          "unit": null,
+          "options": [
+            "LC-LC",
+            "SC-LC",
+            "SC-SC",
+            "Nema"
+          ],
+          "groupName": "Optika",
+          "isRequired": false,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": false,
+          "sortOrder": 4
+        }
+      ],
+      "products": [
+        {
+          "name": "Patch kabl LC-LC SM 3 m",
+          "sku": "OP-NL-LCLC3",
+          "manufacturer": "NetLink",
+          "price": 7.9,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Duplex singlemode patch kabl.",
+          "description": null,
+          "specs": {
+            "product_type": "Patch kabl",
+            "fiber_type": "Singlemode",
+            "length": 3,
+            "connector": "LC-LC"
+          }
+        },
+        {
+          "name": "Patch kabl LC-LC MM 5 m",
+          "sku": "OP-NL-LCLC5MM",
+          "manufacturer": "NetLink",
+          "price": 9.9,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "OM3 multimode patch kabl.",
+          "description": null,
+          "specs": {
+            "product_type": "Patch kabl",
+            "fiber_type": "Multimode",
+            "length": 5,
+            "connector": "LC-LC"
+          }
+        },
+        {
+          "name": "Patch kabl SC-LC SM 10 m",
+          "sku": "OP-NL-SCLC10",
+          "manufacturer": "NetLink",
+          "price": 12.9,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Singlemode kabl za povezivanje ormara.",
+          "description": null,
+          "specs": {
+            "product_type": "Patch kabl",
+            "fiber_type": "Singlemode",
+            "length": 10,
+            "connector": "SC-LC"
+          }
+        },
+        {
+          "name": "Optički adapter LC duplex",
+          "sku": "OP-NL-ADLC",
+          "manufacturer": "NetLink",
+          "price": 2.5,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Adapter za spajanje dva LC kabla.",
+          "description": null,
+          "specs": {
+            "product_type": "Adapter",
+            "fiber_type": "Singlemode",
+            "length": 0,
+            "connector": "LC-LC"
+          }
+        },
+        {
+          "name": "Medija konverter 1G",
+          "sku": "OP-TP-MC220L",
+          "manufacturer": "TP-Link",
+          "price": 29.9,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Pretvara bakarni u optički link.",
+          "description": null,
+          "specs": {
+            "product_type": "Medija konverter",
+            "fiber_type": "Singlemode",
+            "length": 0,
+            "connector": "Nema"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Antene",
+      "slug": "antene",
+      "icon": "antenna",
+      "sortOrder": 8,
+      "description": "Omni, sektorske, panel i parabolične antene.",
+      "attributes": [
+        {
+          "name": "Tip antene",
+          "code": "antenna_type",
+          "dataType": "ENUM",
+          "unit": null,
+          "options": [
+            "Omni",
+            "Sektorska",
+            "Panel",
+            "Parabolična"
+          ],
+          "groupName": "Osnovno",
+          "isRequired": true,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": true,
+          "sortOrder": 1
+        },
+        {
+          "name": "Pojačanje",
+          "code": "gain",
+          "dataType": "NUMBER",
+          "unit": "dBi",
+          "options": [],
+          "groupName": "Performanse",
+          "isRequired": true,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": true,
+          "sortOrder": 2
+        },
+        {
+          "name": "Frekvencija",
+          "code": "frequency",
+          "dataType": "ENUM",
+          "unit": null,
+          "options": [
+            "2.4 GHz",
+            "5 GHz",
+            "Dual-band"
+          ],
+          "groupName": "Bežično",
+          "isRequired": true,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": true,
+          "sortOrder": 3
+        },
+        {
+          "name": "Za vanjsku montažu",
+          "code": "outdoor",
+          "dataType": "BOOLEAN",
+          "unit": null,
+          "options": [],
+          "groupName": "Montaža",
+          "isRequired": false,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": false,
+          "sortOrder": 4
+        }
+      ],
+      "products": [
+        {
+          "name": "AirMax Omni 5G-10",
+          "sku": "AN-UI-OMNI10",
+          "manufacturer": "Ubiquiti",
+          "price": 69.0,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Omni antena za bazne stanice.",
+          "description": null,
+          "specs": {
+            "antenna_type": "Omni",
+            "gain": 10,
+            "frequency": "5 GHz",
+            "outdoor": true
+          }
+        },
+        {
+          "name": "AirMax Sector 5G-19-120",
+          "sku": "AN-UI-SEC19",
+          "manufacturer": "Ubiquiti",
+          "price": 119.0,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Sektorska antena od 120 stepeni.",
+          "description": null,
+          "specs": {
+            "antenna_type": "Sektorska",
+            "gain": 19,
+            "frequency": "5 GHz",
+            "outdoor": true
+          }
+        },
+        {
+          "name": "PowerBeam M5 400",
+          "sku": "AN-UI-PBM5",
+          "manufacturer": "Ubiquiti",
+          "price": 99.0,
+          "status": "ACTIVE",
+          "isFeatured": true,
+          "shortDescription": "Parabolična antena za point-to-point linkove.",
+          "description": null,
+          "specs": {
+            "antenna_type": "Parabolična",
+            "gain": 25,
+            "frequency": "5 GHz",
+            "outdoor": true
+          }
+        },
+        {
+          "name": "mANT 19s",
+          "sku": "AN-MT-MANT19",
+          "manufacturer": "MikroTik",
+          "price": 79.9,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Dual-polarizovana sektorska antena.",
+          "description": null,
+          "specs": {
+            "antenna_type": "Sektorska",
+            "gain": 19,
+            "frequency": "5 GHz",
+            "outdoor": true
+          }
+        },
+        {
+          "name": "Panel antena 2.4 GHz 14 dBi",
+          "sku": "AN-NL-PAN14",
+          "manufacturer": "NetLink",
+          "price": 34.9,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Panel antena za usmjereno pokrivanje.",
+          "description": null,
+          "specs": {
+            "antenna_type": "Panel",
+            "gain": 14,
+            "frequency": "2.4 GHz",
+            "outdoor": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mrežni kablovi",
+      "slug": "mrezni-kablovi",
+      "icon": "cable",
+      "sortOrder": 9,
+      "description": "UTP i FTP patch kablovi te instalacioni kabl na kalemu.",
+      "attributes": [
+        {
+          "name": "Kategorija",
+          "code": "cable_category",
+          "dataType": "ENUM",
+          "unit": null,
+          "options": [
+            "Cat5e",
+            "Cat6",
+            "Cat6a",
+            "Cat7"
+          ],
+          "groupName": "Osnovno",
+          "isRequired": true,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": true,
+          "sortOrder": 1
+        },
+        {
+          "name": "Dužina",
+          "code": "length",
+          "dataType": "NUMBER",
+          "unit": "m",
+          "options": [],
+          "groupName": "Dimenzije",
+          "isRequired": true,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": true,
+          "sortOrder": 2
+        },
+        {
+          "name": "Zaštita",
+          "code": "shielding",
+          "dataType": "ENUM",
+          "unit": null,
+          "options": [
+            "UTP",
+            "FTP",
+            "SFTP"
+          ],
+          "groupName": "Osnovno",
+          "isRequired": true,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": true,
+          "sortOrder": 3
+        },
+        {
+          "name": "Provodnik",
+          "code": "conductor",
+          "dataType": "ENUM",
+          "unit": null,
+          "options": [
+            "Bakar",
+            "CCA"
+          ],
+          "groupName": "Materijal",
+          "isRequired": false,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": false,
+          "sortOrder": 4
+        }
+      ],
+      "products": [
+        {
+          "name": "Patch kabl Cat6 UTP 1 m",
+          "sku": "KB-NL-C6U1",
+          "manufacturer": "NetLink",
+          "price": 1.9,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Fabrički patch kabl sa zaštitom konektora.",
+          "description": null,
+          "specs": {
+            "cable_category": "Cat6",
+            "length": 1,
+            "shielding": "UTP",
+            "conductor": "Bakar"
+          }
+        },
+        {
+          "name": "Patch kabl Cat6 UTP 3 m",
+          "sku": "KB-NL-C6U3",
+          "manufacturer": "NetLink",
+          "price": 2.9,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Najčešća dužina za rack ormare.",
+          "description": null,
+          "specs": {
+            "cable_category": "Cat6",
+            "length": 3,
+            "shielding": "UTP",
+            "conductor": "Bakar"
+          }
+        },
+        {
+          "name": "Patch kabl Cat6a SFTP 5 m",
+          "sku": "KB-NL-C6AS5",
+          "manufacturer": "NetLink",
+          "price": 7.9,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Oklopljeni kabl za 10G veze.",
+          "description": null,
+          "specs": {
+            "cable_category": "Cat6a",
+            "length": 5,
+            "shielding": "SFTP",
+            "conductor": "Bakar"
+          }
+        },
+        {
+          "name": "Patch kabl Cat5e UTP 0.5 m",
+          "sku": "KB-NL-C5U05",
+          "manufacturer": "NetLink",
+          "price": 1.2,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Kratki kabl za povezivanje u ormaru.",
+          "description": null,
+          "specs": {
+            "cable_category": "Cat5e",
+            "length": 0.5,
+            "shielding": "UTP",
+            "conductor": "CCA"
+          }
+        },
+        {
+          "name": "Instalacioni kabl Cat6 UTP 305 m",
+          "sku": "KB-NL-C6ROLL",
+          "manufacturer": "NetLink",
+          "price": 119.0,
+          "status": "ACTIVE",
+          "isFeatured": true,
+          "shortDescription": "Kalem za instalacije, puni bakar.",
+          "description": null,
+          "specs": {
+            "cable_category": "Cat6",
+            "length": 305,
+            "shielding": "UTP",
+            "conductor": "Bakar"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Patch paneli",
+      "slug": "patch-paneli",
+      "icon": "panel",
+      "sortOrder": 10,
+      "description": "Paneli za rack ormare, 12, 24 i 48 portni.",
+      "attributes": [
+        {
+          "name": "Broj portova",
+          "code": "ports",
+          "dataType": "NUMBER",
+          "unit": null,
+          "options": [],
+          "groupName": "Portovi",
+          "isRequired": true,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": true,
+          "sortOrder": 1
+        },
+        {
+          "name": "Kategorija",
+          "code": "panel_category",
+          "dataType": "ENUM",
+          "unit": null,
+          "options": [
+            "Cat5e",
+            "Cat6",
+            "Cat6a"
+          ],
+          "groupName": "Osnovno",
+          "isRequired": true,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": true,
+          "sortOrder": 2
+        },
+        {
+          "name": "Visina",
+          "code": "height_u",
+          "dataType": "NUMBER",
+          "unit": "U",
+          "options": [],
+          "groupName": "Dimenzije",
+          "isRequired": false,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": true,
+          "sortOrder": 3
+        },
+        {
+          "name": "Keystone",
+          "code": "keystone",
+          "dataType": "BOOLEAN",
+          "unit": null,
+          "options": [],
+          "groupName": "Osnovno",
+          "isRequired": false,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": false,
+          "sortOrder": 4
+        }
+      ],
+      "products": [
+        {
+          "name": "Patch panel 24 porta Cat6",
+          "sku": "PP-NL-24C6",
+          "manufacturer": "NetLink",
+          "price": 29.9,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Panel sa fiksnim portovima i nosačem kablova.",
+          "description": null,
+          "specs": {
+            "ports": 24,
+            "panel_category": "Cat6",
+            "height_u": 1,
+            "keystone": false
+          }
+        },
+        {
+          "name": "Patch panel 24 porta keystone",
+          "sku": "PP-NL-24KS",
+          "manufacturer": "NetLink",
+          "price": 19.9,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Prazan panel za keystone module.",
+          "description": null,
+          "specs": {
+            "ports": 24,
+            "panel_category": "Cat6",
+            "height_u": 1,
+            "keystone": true
+          }
+        },
+        {
+          "name": "Patch panel 12 portova Cat5e",
+          "sku": "PP-NL-12C5",
+          "manufacturer": "NetLink",
+          "price": 14.9,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Panel za manje instalacije.",
+          "description": null,
+          "specs": {
+            "ports": 12,
+            "panel_category": "Cat5e",
+            "height_u": 1,
+            "keystone": false
+          }
+        },
+        {
+          "name": "Patch panel 48 portova Cat6",
+          "sku": "PP-NL-48C6",
+          "manufacturer": "NetLink",
+          "price": 54.9,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Panel visine 2U za veće ormare.",
+          "description": null,
+          "specs": {
+            "ports": 48,
+            "panel_category": "Cat6",
+            "height_u": 2,
+            "keystone": false
+          }
+        },
+        {
+          "name": "Patch panel 24 porta Cat6a",
+          "sku": "PP-NL-24C6A",
+          "manufacturer": "NetLink",
+          "price": 69.9,
+          "status": "UNAVAILABLE",
+          "isFeatured": false,
+          "shortDescription": "Oklopljeni panel za 10G mreže.",
+          "description": null,
+          "specs": {
+            "ports": 24,
+            "panel_category": "Cat6a",
+            "height_u": 1,
+            "keystone": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "Rack ormari i oprema",
+      "slug": "rack-oprema",
+      "icon": "rack",
+      "sortOrder": 11,
+      "description": "Zidni i samostojeći ormari, police, PDU letve i organizatori.",
+      "attributes": [
+        {
+          "name": "Vrsta",
+          "code": "equipment_type",
+          "dataType": "ENUM",
+          "unit": null,
+          "options": [
+            "Ormar zidni",
+            "Ormar samostojeći",
+            "Polica",
+            "PDU letva",
+            "Organizator"
+          ],
+          "groupName": "Osnovno",
+          "isRequired": true,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": true,
+          "sortOrder": 1
+        },
+        {
+          "name": "Visina",
+          "code": "height_u",
+          "dataType": "NUMBER",
+          "unit": "U",
+          "options": [],
+          "groupName": "Dimenzije",
+          "isRequired": true,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": true,
+          "sortOrder": 2
+        },
+        {
+          "name": "Dubina",
+          "code": "depth",
+          "dataType": "NUMBER",
+          "unit": "mm",
+          "options": [],
+          "groupName": "Dimenzije",
+          "isRequired": false,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": true,
+          "sortOrder": 3
+        }
+      ],
+      "products": [
+        {
+          "name": "Zidni ormar 9U 450 mm",
+          "sku": "RK-NL-W9450",
+          "manufacturer": "NetLink",
+          "price": 119.0,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Zidni ormar sa staklenim vratima.",
+          "description": null,
+          "specs": {
+            "equipment_type": "Ormar zidni",
+            "height_u": 9,
+            "depth": 450
+          }
+        },
+        {
+          "name": "Zidni ormar 12U 600 mm",
+          "sku": "RK-NL-W12600",
+          "manufacturer": "NetLink",
+          "price": 159.0,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Ormar za manje serverske sobe.",
+          "description": null,
+          "specs": {
+            "equipment_type": "Ormar zidni",
+            "height_u": 12,
+            "depth": 600
+          }
+        },
+        {
+          "name": "Samostojeći ormar 27U 800 mm",
+          "sku": "RK-NL-F27800",
+          "manufacturer": "NetLink",
+          "price": 449.0,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Ormar sa točkićima i ventilacijom.",
+          "description": null,
+          "specs": {
+            "equipment_type": "Ormar samostojeći",
+            "height_u": 27,
+            "depth": 800
+          }
+        },
+        {
+          "name": "Rack polica 1U 350 mm",
+          "sku": "RK-NL-SH1350",
+          "manufacturer": "NetLink",
+          "price": 19.9,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Polica za opremu bez nosača.",
+          "description": null,
+          "specs": {
+            "equipment_type": "Polica",
+            "height_u": 1,
+            "depth": 350
+          }
+        },
+        {
+          "name": "PDU letva 8 utičnica 1U",
+          "sku": "RK-NL-PDU8",
+          "manufacturer": "NetLink",
+          "price": 39.9,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Napojna letva sa prekidačem i zaštitom.",
+          "description": null,
+          "specs": {
+            "equipment_type": "PDU letva",
+            "height_u": 1,
+            "depth": 150
+          }
+        }
+      ]
+    },
+    {
+      "name": "PoE oprema",
+      "slug": "poe-oprema",
+      "icon": "power",
+      "sortOrder": 12,
+      "description": "PoE injektori, splitteri i napajanja.",
+      "attributes": [
+        {
+          "name": "Vrsta",
+          "code": "poe_type",
+          "dataType": "ENUM",
+          "unit": null,
+          "options": [
+            "Injektor",
+            "Splitter",
+            "Napajanje"
+          ],
+          "groupName": "Osnovno",
+          "isRequired": true,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": true,
+          "sortOrder": 1
+        },
+        {
+          "name": "PoE standard",
+          "code": "poe_standard",
+          "dataType": "ENUM",
+          "unit": null,
+          "options": [
+            "Passive",
+            "802.3af",
+            "802.3at",
+            "802.3bt"
+          ],
+          "groupName": "Napajanje",
+          "isRequired": true,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": true,
+          "sortOrder": 2
+        },
+        {
+          "name": "Snaga",
+          "code": "power",
+          "dataType": "NUMBER",
+          "unit": "W",
+          "options": [],
+          "groupName": "Napajanje",
+          "isRequired": true,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": true,
+          "sortOrder": 3
+        },
+        {
+          "name": "Broj portova",
+          "code": "ports",
+          "dataType": "NUMBER",
+          "unit": null,
+          "options": [],
+          "groupName": "Portovi",
+          "isRequired": false,
+          "isFilterable": true,
+          "isComparable": true,
+          "isKey": false,
+          "sortOrder": 4
+        }
+      ],
+      "products": [
+        {
+          "name": "PoE injektor 802.3af 15 W",
+          "sku": "PE-NL-INJ15",
+          "manufacturer": "NetLink",
+          "price": 12.9,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Injektor za jedan uređaj.",
+          "description": null,
+          "specs": {
+            "poe_type": "Injektor",
+            "poe_standard": "802.3af",
+            "power": 15,
+            "ports": 1
+          }
+        },
+        {
+          "name": "PoE injektor 802.3at 30 W",
+          "sku": "PE-NL-INJ30",
+          "manufacturer": "NetLink",
+          "price": 19.9,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "PoE+ injektor za access pointe.",
+          "description": null,
+          "specs": {
+            "poe_type": "Injektor",
+            "poe_standard": "802.3at",
+            "power": 30,
+            "ports": 1
+          }
+        },
+        {
+          "name": "PoE injektor 802.3bt 60 W",
+          "sku": "PE-UI-INJ60",
+          "manufacturer": "Ubiquiti",
+          "price": 39.0,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Injektor za uređaje veće potrošnje.",
+          "description": null,
+          "specs": {
+            "poe_type": "Injektor",
+            "poe_standard": "802.3bt",
+            "power": 60,
+            "ports": 1
+          }
+        },
+        {
+          "name": "PoE splitter 12 V",
+          "sku": "PE-NL-SPL12",
+          "manufacturer": "NetLink",
+          "price": 14.9,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Razdvaja napajanje i podatke.",
+          "description": null,
+          "specs": {
+            "poe_type": "Splitter",
+            "poe_standard": "802.3af",
+            "power": 12,
+            "ports": 1
+          }
+        },
+        {
+          "name": "MikroTik PoE napajanje 48 V 1.25 A",
+          "sku": "PE-MT-PSU48",
+          "manufacturer": "MikroTik",
+          "price": 24.9,
+          "status": "ACTIVE",
+          "isFeatured": false,
+          "shortDescription": "Napajanje za MikroTik uređaje.",
+          "description": null,
+          "specs": {
+            "poe_type": "Napajanje",
+            "poe_standard": "Passive",
+            "power": 60,
+            "ports": 1
+          }
+        }
+      ]
+    }
+  ]
+}
