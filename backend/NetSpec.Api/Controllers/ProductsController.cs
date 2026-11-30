@@ -6,6 +6,7 @@ using NetSpec.Api.Dtos.Catalog;
 using NetSpec.Api.Dtos.Common;
 using NetSpec.Api.Entities;
 using NetSpec.Api.Extensions;
+using NetSpec.Api.Services;
 
 namespace NetSpec.Api.Controllers;
 
@@ -15,7 +16,7 @@ namespace NetSpec.Api.Controllers;
 [ApiController]
 [Route("api/products")]
 [Authorize(Roles = "ADMIN")]
-public class ProductsController(AppDbContext db) : ControllerBase
+public class ProductsController(AppDbContext db, ImageStorage storage) : ControllerBase
 {
     private const int MaxPageSize = 100;
 
@@ -35,6 +36,7 @@ public class ProductsController(AppDbContext db) : ControllerBase
         var query = db.Products
             .Include(p => p.Category)
             .Include(p => p.Manufacturer)
+            .Include(p => p.Images)
             .AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(search))
@@ -187,6 +189,7 @@ public class ProductsController(AppDbContext db) : ControllerBase
         var product = await db.Products
             .Include(p => p.Category)
             .Include(p => p.Manufacturer)
+            .Include(p => p.Images)
             .FirstOrDefaultAsync(p => p.Id == id);
 
         if (product is null)
@@ -205,10 +208,19 @@ public class ProductsController(AppDbContext db) : ControllerBase
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete(int id)
     {
-        var product = await db.Products.FindAsync(id);
+        var product = await db.Products
+            .Include(p => p.Images)
+            .FirstOrDefaultAsync(p => p.Id == id);
+
         if (product is null)
         {
             return NotFound();
+        }
+
+        // Redove u bazi briše kaskada, ali fajlove na disku moramo sami
+        foreach (var image in product.Images)
+        {
+            storage.Delete(image.FilePath);
         }
 
         db.Products.Remove(product);
@@ -225,6 +237,7 @@ public class ProductsController(AppDbContext db) : ControllerBase
             .Include(p => p.Manufacturer)
             .Include(p => p.SpecValues)
                 .ThenInclude(v => v.Definition)
+            .Include(p => p.Images)
             .FirstOrDefaultAsync(p => p.Id == id);
 
     private async Task<ActionResult?> ValidateBasicsAsync(

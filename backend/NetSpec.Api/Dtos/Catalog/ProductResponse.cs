@@ -15,6 +15,7 @@ public record ProductListItemResponse(
     decimal Price,
     string Status,
     bool IsFeatured,
+    string? PrimaryImagePath,
     DateTime CreatedAt)
 {
     public static ProductListItemResponse From(Product product) => new(
@@ -29,6 +30,7 @@ public record ProductListItemResponse(
         product.Price,
         product.Status.ToString(),
         product.IsFeatured,
+        product.Images.FirstOrDefault(image => image.IsPrimary)?.FilePath,
         product.CreatedAt);
 }
 
@@ -48,6 +50,7 @@ public record ProductResponse(
     string Status,
     bool IsFeatured,
     List<ProductSpecValueResponse> SpecValues,
+    List<ProductImageResponse> Images,
     DateTime CreatedAt,
     DateTime UpdatedAt)
 {
@@ -69,6 +72,11 @@ public record ProductResponse(
             .Where(value => value.Definition is not null)
             .OrderBy(value => value.Definition!.SortOrder)
             .Select(ProductSpecValueResponse.From)
+            .ToList(),
+        product.Images
+            .OrderByDescending(image => image.IsPrimary)
+            .ThenBy(image => image.SortOrder)
+            .Select(ProductImageResponse.From)
             .ToList(),
         product.CreatedAt,
         product.UpdatedAt);
