@@ -29,6 +29,9 @@ public class Product : ITimestamped
     /// Vrijednosti tehničkih atributa (druga polovina EAV modela).
     public List<ProductSpecValue> SpecValues { get; set; } = [];
 
+    /// Glavna slika i galerija.
+    public List<ProductImage> Images { get; set; } = [];
+
     public DateTime CreatedAt { get; set; }
     public DateTime UpdatedAt { get; set; }
 }

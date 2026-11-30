@@ -1,0 +1,3 @@
+# Uploadovane slike su lokalni sadržaj, ne idu u Git
+*
+!.gitignore

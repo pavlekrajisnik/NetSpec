@@ -173,6 +173,40 @@ namespace NetSpec.Api.Migrations
                     b.ToTable("Products");
                 });
 
+            modelBuilder.Entity("NetSpec.Api.Entities.ProductImage", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<string>("AltText")
+                        .HasMaxLength(150)
+                        .HasColumnType("varchar(150)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("FilePath")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<bool>("IsPrimary")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId", "SortOrder");
+
+                    b.ToTable("ProductImages");
+                });
+
             modelBuilder.Entity("NetSpec.Api.Entities.ProductSpecValue", b =>
                 {
                     b.Property<int>("Id")
@@ -357,6 +391,17 @@ namespace NetSpec.Api.Migrations
                     b.Navigation("Manufacturer");
                 });
 
+            modelBuilder.Entity("NetSpec.Api.Entities.ProductImage", b =>
+                {
+                    b.HasOne("NetSpec.Api.Entities.Product", "Product")
+                        .WithMany("Images")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Product");
+                });
+
             modelBuilder.Entity("NetSpec.Api.Entities.ProductSpecValue", b =>
                 {
                     b.HasOne("NetSpec.Api.Entities.SpecificationDefinition", "Definition")
@@ -389,6 +434,8 @@ namespace NetSpec.Api.Migrations
 
             modelBuilder.Entity("NetSpec.Api.Entities.Product", b =>
                 {
+                    b.Navigation("Images");
+
                     b.Navigation("SpecValues");
                 });
 #pragma warning restore 612, 618

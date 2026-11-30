@@ -65,6 +65,9 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+// Slike proizvoda iz wwwroot postaju dostupne preko URL-a (npr. /uploads/products/x.jpg)
+app.UseStaticFiles();
+
 app.UseAuthentication();
 app.UseAuthorization();
 

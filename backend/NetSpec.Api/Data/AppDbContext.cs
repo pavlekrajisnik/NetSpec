@@ -11,6 +11,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<SpecificationDefinition> SpecificationDefinitions => Set<SpecificationDefinition>();
     public DbSet<Product> Products => Set<Product>();
     public DbSet<ProductSpecValue> ProductSpecValues => Set<ProductSpecValue>();
+    public DbSet<ProductImage> ProductImages => Set<ProductImage>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -111,6 +112,21 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             value.HasOne(v => v.Definition)
                 .WithMany()
                 .HasForeignKey(v => v.DefinitionId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<ProductImage>(image =>
+        {
+            image.Property(i => i.FilePath).HasMaxLength(255);
+            image.Property(i => i.AltText).HasMaxLength(150);
+
+            // Brza pretraga slika jednog proizvoda, poređanih za galeriju
+            image.HasIndex(i => new { i.ProductId, i.SortOrder });
+
+            // Brisanjem proizvoda brišu se i redovi njegovih slika
+            image.HasOne(i => i.Product)
+                .WithMany(p => p.Images)
+                .HasForeignKey(i => i.ProductId)
                 .OnDelete(DeleteBehavior.Cascade);
         });
     }
