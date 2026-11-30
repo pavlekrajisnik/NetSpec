@@ -47,6 +47,31 @@ export async function apiRequest<T>(
     body: body !== undefined ? JSON.stringify(body) : undefined,
   });
 
+  return readResponse<T>(response);
+}
+
+// Slanje fajla. Fajl nije tekst, pa ovdje ne ide JSON nego FormData.
+export async function apiUpload<T>(path: string, formData: FormData): Promise<T> {
+  const headers: Record<string, string> = { Accept: "application/json" };
+
+  const token = tokenStorage.get();
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+
+  // Content-Type se namjerno ne postavlja: pregledač ga sam doda, zajedno sa
+  // graničnom oznakom koja u tijelu zahtjeva razdvaja fajl od ostalih polja.
+  const response = await fetch(`/api${path}`, {
+    method: "POST",
+    headers,
+    body: formData,
+  });
+
+  return readResponse<T>(response);
+}
+
+// Čitanje odgovora je isto za JSON i za upload, pa stoji na jednom mjestu
+async function readResponse<T>(response: Response): Promise<T> {
   // 204 No Content: uspjeh bez tijela odgovora
   if (response.status === 204) {
     return undefined as T;

@@ -343,17 +343,35 @@ export default function ProductsPage() {
                   {items.map((product) => (
                     <TableRow key={product.id}>
                       <TableCell className="px-4 py-3">
-                        <span className="block font-medium text-gray-800 dark:text-white/90">
-                          {product.name}
-                          {product.isFeatured && (
-                            <span className="ml-2 rounded-full bg-brand-50 px-2 py-0.5 text-xs font-medium text-brand-600 dark:bg-brand-500/15 dark:text-brand-400">
-                              Istaknut
+                        <div className="flex items-center gap-3">
+                          <div className="size-11 shrink-0 overflow-hidden rounded-lg border border-gray-200 bg-gray-50 dark:border-gray-800 dark:bg-white/5">
+                            {product.primaryImagePath ? (
+                              <img
+                                src={product.primaryImagePath}
+                                alt={product.name}
+                                className="size-full object-cover"
+                              />
+                            ) : (
+                              <span className="flex size-full items-center justify-center text-[10px] text-gray-400">
+                                bez
+                              </span>
+                            )}
+                          </div>
+
+                          <div className="min-w-0">
+                            <span className="block font-medium text-gray-800 dark:text-white/90">
+                              {product.name}
+                              {product.isFeatured && (
+                                <span className="ml-2 rounded-full bg-brand-50 px-2 py-0.5 text-xs font-medium text-brand-600 dark:bg-brand-500/15 dark:text-brand-400">
+                                  Istaknut
+                                </span>
+                              )}
                             </span>
-                          )}
-                        </span>
-                        <span className="font-mono mt-0.5 block text-xs text-gray-500 dark:text-gray-400">
-                          {product.sku}
-                        </span>
+                            <span className="font-mono mt-0.5 block text-xs text-gray-500 dark:text-gray-400">
+                              {product.sku}
+                            </span>
+                          </div>
+                        </div>
                       </TableCell>
                       <TableCell className="px-4 py-3 text-sm text-gray-500 dark:text-gray-400">
                         {product.categoryName}

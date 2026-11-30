@@ -63,7 +63,17 @@ export interface ProductListItem {
   price: number;
   status: ProductStatus;
   isFeatured: boolean;
+  primaryImagePath: string | null;
   createdAt: string;
+}
+
+// = ProductImageResponse.cs
+export interface ProductImage {
+  id: number;
+  filePath: string;
+  altText: string | null;
+  isPrimary: boolean;
+  sortOrder: number;
 }
 
 // = ProductSpecValueResponse.cs
@@ -96,6 +106,7 @@ export interface Product {
   status: ProductStatus;
   isFeatured: boolean;
   specValues: ProductSpecValue[];
+  images: ProductImage[];
   createdAt: string;
   updatedAt: string;
 }

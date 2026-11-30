@@ -5,18 +5,21 @@ import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
-import { ApiError, apiRequest } from "@/lib/api";
+import { ApiError, apiRequest, apiUpload } from "@/lib/api";
+import { validateImageFile } from "@/lib/images";
 import type {
   Category,
   Manufacturer,
   Product,
+  ProductImage,
   SpecificationDefinition,
 } from "@/types/catalog";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
-import { Link, useNavigate, useParams } from "react-router";
+import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { z } from "zod";
+import ImageFields, { type PendingImage } from "./image-fields";
 import SpecFields from "./spec-fields";
 
 const slugPattern = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -78,6 +81,11 @@ export default function ProductFormPage() {
   const { productId } = useParams();
   const isEdit = productId !== undefined;
   const navigate = useNavigate();
+  const location = useLocation();
+
+  // Poruka koju smo sami poslali kroz preusmjeravanje (slika nije prošla)
+  const carriedError =
+    (location.state as { imageError?: string } | null)?.imageError ?? "";
 
   const [categories, setCategories] = useState<Category[]>([]);
   const [manufacturers, setManufacturers] = useState<Manufacturer[]>([]);
@@ -88,6 +96,12 @@ export default function ProductFormPage() {
   const [originalCategoryId, setOriginalCategoryId] = useState<number | null>(
     null,
   );
+
+  // Slike: sačuvane dolaze sa servera, izabrane čekaju da se proizvod sačuva
+  const [savedImages, setSavedImages] = useState<ProductImage[]>([]);
+  const [pendingMain, setPendingMain] = useState<PendingImage | null>(null);
+  const [pendingGallery, setPendingGallery] = useState<PendingImage[]>([]);
+  const [imageError, setImageError] = useState("");
 
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
@@ -157,6 +171,7 @@ export default function ProductFormPage() {
         });
 
         setOriginalCategoryId(product.categoryId);
+        setSavedImages(product.images);
 
         // Postojeće vrijednosti se pretvaraju u tekst, jer forma radi sa tekstom
         const loadedValues: Record<number, string> = {};
@@ -217,6 +232,98 @@ export default function ProductFormPage() {
     setSpecValues((current) => ({ ...current, [definitionId]: value }));
   };
 
+  const handlePickMain = (file: File | null) => {
+    setImageError("");
+
+    if (pendingMain !== null) {
+      URL.revokeObjectURL(pendingMain.previewUrl);
+    }
+
+    if (file === null) {
+      setPendingMain(null);
+      return;
+    }
+
+    const problem = validateImageFile(file);
+    if (problem !== null) {
+      setPendingMain(null);
+      setImageError(problem);
+      return;
+    }
+
+    setPendingMain({ file, previewUrl: URL.createObjectURL(file) });
+  };
+
+  const handleAddGallery = (files: File[]) => {
+    setImageError("");
+
+    const accepted: PendingImage[] = [];
+
+    for (const file of files) {
+      const problem = validateImageFile(file);
+
+      if (problem !== null) {
+        setImageError(`${file.name}: ${problem}`);
+        continue;
+      }
+
+      accepted.push({ file, previewUrl: URL.createObjectURL(file) });
+    }
+
+    setPendingGallery((current) => [...current, ...accepted]);
+  };
+
+  const handleRemovePendingMain = () => {
+    if (pendingMain !== null) {
+      URL.revokeObjectURL(pendingMain.previewUrl);
+    }
+    setPendingMain(null);
+  };
+
+  const handleRemovePendingGallery = (index: number) => {
+    setPendingGallery((current) => {
+      URL.revokeObjectURL(current[index].previewUrl);
+      return current.filter((_, position) => position !== index);
+    });
+  };
+
+  /// Sačuvana slika se briše odmah, jer već postoji na serveru.
+  const handleDeleteSaved = async (image: ProductImage) => {
+    setImageError("");
+
+    try {
+      await apiRequest(`/products/${productId}/images/${image.id}`, "DELETE");
+      setSavedImages((current) =>
+        current.filter((item) => item.id !== image.id),
+      );
+    } catch {
+      setImageError("Sliku nije moguće obrisati. Pokušajte ponovo.");
+    }
+  };
+
+  /// Šalje izabrane slike tek kad proizvod ima id. Vraća tekst greške ili null.
+  const uploadPendingImages = async (id: number): Promise<string | null> => {
+    try {
+      if (pendingMain !== null) {
+        const payload = new FormData();
+        payload.append("file", pendingMain.file);
+        await apiUpload<ProductImage>(`/products/${id}/images/main`, payload);
+      }
+
+      for (const item of pendingGallery) {
+        const payload = new FormData();
+        payload.append("file", item.file);
+        await apiUpload<ProductImage>(`/products/${id}/images/gallery`, payload);
+      }
+
+      return null;
+    } catch (error) {
+      return error instanceof ApiError
+        ? error.message
+        : "Slanje slike nije uspjelo.";
+    }
+  };
+
   const handleFormSubmit = async (data: ProductFormData) => {
     setServerError("");
 
@@ -256,10 +363,21 @@ export default function ProductFormPage() {
     };
 
     try {
-      if (isEdit) {
-        await apiRequest<Product>(`/products/${productId}`, "PUT", body);
-      } else {
-        await apiRequest<Product>("/products", "POST", body);
+      // Proizvod prvo; slike se šalju posebno jer fajl ne ide u JSON
+      const saved = isEdit
+        ? await apiRequest<Product>(`/products/${productId}`, "PUT", body)
+        : await apiRequest<Product>("/products", "POST", body);
+
+      const imageProblem = await uploadPendingImages(saved.id);
+
+      if (imageProblem !== null) {
+        // Proizvod jeste sačuvan, pa vodimo na njegovu izmjenu, uz poruku;
+        // tako se ponovnim čuvanjem ne napravi duplikat.
+        navigate(`/admin/products/${saved.id}`, {
+          replace: true,
+          state: { imageError: imageProblem },
+        });
+        return;
       }
 
       navigate("/admin/products");
@@ -483,6 +601,31 @@ export default function ProductFormPage() {
               </p>
             )}
           </section>
+
+          {/* Slike */}
+          <section className="rounded-2xl border border-gray-200 bg-white p-5 lg:p-6 dark:border-gray-800 dark:bg-white/3">
+            <h3 className="mb-5 text-lg font-semibold text-gray-800 dark:text-white/90">
+              Slike
+            </h3>
+
+            <ImageFields
+              saved={savedImages}
+              pendingMain={pendingMain}
+              pendingGallery={pendingGallery}
+              onPickMain={handlePickMain}
+              onAddGallery={handleAddGallery}
+              onRemovePendingMain={handleRemovePendingMain}
+              onRemovePendingGallery={handleRemovePendingGallery}
+              onDeleteSaved={handleDeleteSaved}
+              error={imageError}
+            />
+          </section>
+
+          {carriedError && (
+            <p className="text-warning-600 dark:text-warning-400 text-sm" role="alert">
+              Proizvod je sačuvan, ali slika nije poslana: {carriedError}
+            </p>
+          )}
 
           {serverError && (
             <p className="text-sm text-red-500" role="alert">

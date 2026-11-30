@@ -20,6 +20,11 @@ export default defineConfig({
         target: "http://localhost:5120",
         changeOrigin: true,
       },
+      // Slike proizvoda stoje u wwwroot backenda, ne u Vite projektu
+      "/uploads": {
+        target: "http://localhost:5120",
+        changeOrigin: true,
+      },
     },
   },
   resolve: {
