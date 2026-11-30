@@ -1,4 +1,4 @@
-import type { DeviceKind } from "@/data/shop";
+import type { DeviceKind } from "@/lib/shop-visual";
 import { cn } from "@/utils";
 import type { ReactNode } from "react";
 import { DeviceVisual } from "./device-visual";
@@ -44,7 +44,9 @@ export function VisualFrame({
   const dark = tint === "ocean" || tint === "navy";
 
   return (
-    <div className={cn("relative isolate overflow-hidden", tints[tint], className)}>
+    <div
+      className={cn("relative isolate overflow-hidden", tints[tint], className)}
+    >
       {/* fina mreža tačkica u pozadini */}
       <div
         aria-hidden="true"
@@ -55,8 +57,16 @@ export function VisualFrame({
             : "bg-[radial-gradient(rgba(17,40,96,0.1)_1px,transparent_1.5px)]",
         )}
       />
-      <div className={cn("flex h-full w-full items-center justify-center", mediaClassName)}>
-        <div className="h-full w-full" style={{ transform: `scale(${zoom})`, transformOrigin: focus }}>
+      <div
+        className={cn(
+          "flex h-full w-full items-center justify-center",
+          mediaClassName,
+        )}
+      >
+        <div
+          className="h-full w-full"
+          style={{ transform: `scale(${zoom})`, transformOrigin: focus }}
+        >
           <DeviceVisual kind={kind} title={title} className="h-full w-full" />
         </div>
       </div>

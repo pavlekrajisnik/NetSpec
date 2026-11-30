@@ -1,4 +1,3 @@
-import type { Product } from "@/data/shop";
 import { createContext, useContext } from "react";
 
 // Zajedničko stanje prodavnice koje treba više komponenti odjednom:
@@ -7,6 +6,26 @@ import { createContext, useContext } from "react";
 // pozivati API, a komponente se neće mijenjati.
 
 export type CartLine = { slug: string; quantity: number };
+
+/** Najviše proizvoda u poređenju odjednom. */
+export const COMPARE_LIMIT = 4;
+
+/**
+ * Najmanji opis proizvoda koji je korpi, listi želja i poređenju potreban.
+ * Namjerno kratak, da ga zadovolji i proizvod iz baze i stari (mock) proizvod.
+ */
+export type ShopItem = {
+  slug: string;
+  name: string;
+  status: string;
+  /** Ključ kategorije; poređenje dozvoljava samo proizvode iz iste. */
+  category: string;
+  /** Naziv kategorije za poruku korisniku; ako ga nema, koristi se ključ. */
+  categoryName?: string;
+};
+
+/** Red u poređenju: uz slug se pamti i kategorija, jer je nemamo gdje potražiti. */
+export type CompareLine = { slug: string; category: string };
 
 export type NotifyOptions = {
   /** "error" = crvenkasta poruka upozorenja (npr. blokirano poređenje). */
@@ -23,17 +42,17 @@ export type ShopUi = {
   cart: CartLine[];
   /** Ukupan broj komada u korpi (za značku u zaglavlju). */
   cartCount: number;
-  addToCart: (product: Product, quantity?: number) => void;
+  addToCart: (product: ShopItem, quantity?: number) => void;
   setCartQuantity: (slug: string, quantity: number) => void;
   removeFromCart: (slug: string) => void;
   clearCart: () => void;
 
   wishlist: string[];
-  toggleWish: (product: Product) => void;
+  toggleWish: (product: ShopItem) => void;
 
   /** Slugovi proizvoda u poređenju – uvijek svi iz iste kategorije. */
   compare: string[];
-  toggleCompare: (product: Product) => void;
+  toggleCompare: (product: ShopItem) => void;
   removeFromCompare: (slug: string) => void;
   clearCompare: () => void;
 

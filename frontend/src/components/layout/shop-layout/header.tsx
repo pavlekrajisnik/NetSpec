@@ -3,11 +3,14 @@ import { ShopButton } from "@/components/shop/ui/button";
 import { Icon, type IconName } from "@/components/shop/ui/icon";
 import { Logo } from "@/components/shop/ui/logo";
 import { useShopUi } from "@/components/shop/shop-ui-context";
-import { VisualFrame } from "@/components/shop/visuals/visual-frame";
+import { ProductThumb } from "@/components/shop/product/product-thumb";
 import { useAuth } from "@/contexts";
-import { categoryTiles, featuredProduct, navLinks } from "@/data/shop";
+import { navLinks } from "@/data/site";
+import { useCategories } from "@/hooks/use-catalog";
 import { useHeaderScroll } from "@/hooks/use-header-scroll";
+import { fetchFeatured } from "@/lib/catalog-api";
 import { formatPrice } from "@/lib/format";
+import type { ShopProductListItem } from "@/types/shop";
 import { cn } from "@/utils";
 import { type CSSProperties, useEffect, useState } from "react";
 import { Link } from "react-router";
@@ -27,8 +30,33 @@ export function ShopHeader({ overlay }: ShopHeaderProps) {
   const { scrolled, hidden } = useHeaderScroll();
   const [panel, setPanel] = useState<Panel>(null);
 
+  const categories = useCategories();
+  const [featured, setFeatured] = useState<ShopProductListItem | null>(null);
+
+  // Izdvojeni proizvod u padajućem meniju; traži se jednom
+  useEffect(() => {
+    let cancelled = false;
+
+    fetchFeatured(1)
+      .then((items) => {
+        if (!cancelled) {
+          setFeatured(items[0] ?? null);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setFeatured(null);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   const close = () => setPanel(null);
-  const toggle = (name: Exclude<Panel, null>) => setPanel((current) => (current === name ? null : name));
+  const toggle = (name: Exclude<Panel, null>) =>
+    setPanel((current) => (current === name ? null : name));
 
   // Zaglavlje je "puno" (bijelo) čim nismo na vrhu hero slike ili je nešto otvoreno
   const solid = !overlay || scrolled || panel !== null;
@@ -70,12 +98,20 @@ export function ShopHeader({ overlay }: ShopHeaderProps) {
             <Icon name="menu" />
           </button>
 
-          <Link to="/" aria-label="NetSpec – početna" onClick={close} className="mr-auto lg:mr-0">
+          <Link
+            to="/"
+            aria-label="NetSpec – početna"
+            onClick={close}
+            className="mr-auto lg:mr-0"
+          >
             <Logo className="origin-left scale-[0.8] lg:scale-100" />
           </Link>
 
           {/* Desktop navigacija – centrirana kao u Figmi */}
-          <nav aria-label="Glavna navigacija" className="absolute left-1/2 hidden -translate-x-1/2 lg:block">
+          <nav
+            aria-label="Glavna navigacija"
+            className="absolute left-1/2 hidden -translate-x-1/2 lg:block"
+          >
             <ul className="flex items-center gap-10">
               {navLinks.map((link) => (
                 <li key={link.label}>
@@ -91,7 +127,10 @@ export function ShopHeader({ overlay }: ShopHeaderProps) {
                       <Icon
                         name="chevron-down"
                         size={20}
-                        className={cn("transition-transform duration-500", panel === "products" && "rotate-180")}
+                        className={cn(
+                          "transition-transform duration-500",
+                          panel === "products" && "rotate-180",
+                        )}
                       />
                     </button>
                   ) : (
@@ -113,7 +152,12 @@ export function ShopHeader({ overlay }: ShopHeaderProps) {
 
           {/* Ikonice desno */}
           <div className="flex items-center gap-6 lg:ml-auto">
-            <HeaderIcon icon="search" label="Pretraga" active={panel === "search"} onClick={() => toggle("search")} />
+            <HeaderIcon
+              icon="search"
+              label="Pretraga"
+              active={panel === "search"}
+              onClick={() => toggle("search")}
+            />
             <HeaderIcon
               icon="heart"
               label={`Lista želja (${wishlist.length})`}
@@ -130,8 +174,19 @@ export function ShopHeader({ overlay }: ShopHeaderProps) {
               onClick={close}
               className="hidden lg:grid"
             />
-            <HeaderIcon icon="user" label="Korisnički nalog" active={panel === "user"} onClick={() => toggle("user")} />
-            <HeaderIcon icon="bag" label={`Korpa (${cartCount})`} count={cartCount} to="/cart" onClick={close} />
+            <HeaderIcon
+              icon="user"
+              label="Korisnički nalog"
+              active={panel === "user"}
+              onClick={() => toggle("user")}
+            />
+            <HeaderIcon
+              icon="bag"
+              label={`Korpa (${cartCount})`}
+              count={cartCount}
+              to="/cart"
+              onClick={close}
+            />
           </div>
 
           {/* Padajući panel naloga (prijava / odjava) */}
@@ -142,18 +197,40 @@ export function ShopHeader({ overlay }: ShopHeaderProps) {
               ) : user ? (
                 <div className="flex flex-col gap-4">
                   <div>
-                    <p className="text-sm text-shop-body">Prijavljeni ste kao</p>
-                    <p className="text-lg font-semibold text-biscay">Zdravo, {user.firstName}</p>
-                    <p className="truncate text-sm text-shop-body">{user.email}</p>
+                    <p className="text-sm text-shop-body">
+                      Prijavljeni ste kao
+                    </p>
+                    <p className="text-lg font-semibold text-biscay">
+                      Zdravo, {user.firstName}
+                    </p>
+                    <p className="truncate text-sm text-shop-body">
+                      {user.email}
+                    </p>
                   </div>
-                  <Link to="/profil" onClick={close} className="ns-link w-max font-semibold text-biscay">
+                  <Link
+                    to="/profil"
+                    onClick={close}
+                    className="ns-link w-max font-semibold text-biscay"
+                  >
                     Moj profil
-                    <Icon name="arrow-up-right" size={18} className="ns-link-arrow" />
+                    <Icon
+                      name="arrow-up-right"
+                      size={18}
+                      className="ns-link-arrow"
+                    />
                   </Link>
                   {isAdmin && (
-                    <Link to="/admin" onClick={close} className="ns-link w-max font-semibold text-biscay">
+                    <Link
+                      to="/admin"
+                      onClick={close}
+                      className="ns-link w-max font-semibold text-biscay"
+                    >
                       Admin panel
-                      <Icon name="arrow-up-right" size={18} className="ns-link-arrow" />
+                      <Icon
+                        name="arrow-up-right"
+                        size={18}
+                        className="ns-link-arrow"
+                      />
                     </Link>
                   )}
                   <ShopButton
@@ -170,14 +247,18 @@ export function ShopHeader({ overlay }: ShopHeaderProps) {
               ) : (
                 <div className="flex flex-col gap-4">
                   <p className="text-[15px] leading-6 text-shop-body">
-                    Prijavite se da biste pratili narudžbe i brže završili kupovinu.
+                    Prijavite se da biste pratili narudžbe i brže završili
+                    kupovinu.
                   </p>
                   <ShopButton to="/login" variant="secondary" block>
                     Prijava
                   </ShopButton>
                   <p className="text-center text-sm text-shop-body">
                     Nemate nalog?{" "}
-                    <Link to="/register" className="font-semibold text-biscay underline underline-offset-4">
+                    <Link
+                      to="/register"
+                      className="font-semibold text-biscay underline underline-offset-4"
+                    >
                       Registracija
                     </Link>
                   </p>
@@ -192,41 +273,66 @@ export function ShopHeader({ overlay }: ShopHeaderProps) {
           <div className="ns-panel absolute inset-x-0 top-full hidden border-t border-shop-line bg-snow text-shop-ink shadow-[0_40px_60px_-40px_rgba(17,40,96,0.4)] lg:block">
             <div className="mx-auto grid max-w-[1440px] grid-cols-[1fr_313px] gap-16 px-10 py-10 xl:px-16">
               <ul className="grid grid-cols-3 gap-x-8 gap-y-2">
-                {categoryTiles.map((tile, i) => (
-                  <li key={tile.id} className="ns-rise" style={{ "--i": i } as CSSProperties}>
+                {categories.map((category, i) => (
+                  <li
+                    key={category.id}
+                    className="ns-rise"
+                    style={{ "--i": i } as CSSProperties}
+                  >
                     <Link
-                      to="/#kategorije"
+                      to={`/kategorija/${category.slug}`}
                       onClick={close}
                       className="group/item flex items-center gap-4 rounded-xl p-3 transition-colors hover:bg-shop-card"
                     >
-                      <VisualFrame
-                        kind={tile.visual}
+                      <ProductThumb
+                        imagePath={null}
+                        categoryIcon={category.icon}
+                        name={category.name}
                         tint="ice"
                         className="size-16 shrink-0 rounded-lg"
                         mediaClassName="p-1 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/item:scale-125"
                       />
                       <span>
-                        <span className="ns-display block text-2xl leading-7 tracking-[0.02em]">{tile.title}</span>
-                        <span className="block text-sm text-shop-body">{tile.text}</span>
+                        <span className="ns-display block text-2xl leading-7 tracking-[0.02em]">
+                          {category.name}
+                        </span>
+                        <span className="block text-sm text-shop-body">
+                          {category.productCount} proizvoda
+                        </span>
                       </span>
                     </Link>
                   </li>
                 ))}
               </ul>
 
-              <Link
-                to={`/products/${featuredProduct.slug}`}
-                onClick={close}
-                className="ns-rise ns-tile group/feat relative block overflow-hidden rounded-xl"
-                style={{ "--i": 3 } as CSSProperties}
-              >
-                <VisualFrame kind={featuredProduct.visual} tint="ocean" className="h-[200px]" mediaClassName="ns-tile-media p-4" />
-                <ShopBadge className="absolute top-3 left-3">Istaknuto</ShopBadge>
-                <span className="absolute inset-x-4 bottom-3 flex items-end justify-between text-snow">
-                  <span className="text-[15px] font-semibold">{featuredProduct.name}</span>
-                  <span className="text-[15px] font-medium">{formatPrice(featuredProduct.price)}</span>
-                </span>
-              </Link>
+              {featured !== null && (
+                <Link
+                  to={`/products/${featured.slug}`}
+                  onClick={close}
+                  className="ns-rise ns-tile group/feat relative block overflow-hidden rounded-xl"
+                  style={{ "--i": 3 } as CSSProperties}
+                >
+                  <ProductThumb
+                    imagePath={featured.imagePath}
+                    categoryIcon={featured.categoryIcon}
+                    name={featured.name}
+                    tint="ocean"
+                    className="h-[200px]"
+                    mediaClassName="ns-tile-media p-4"
+                  />
+                  <ShopBadge className="absolute top-3 left-3">
+                    Istaknuto
+                  </ShopBadge>
+                  <span className="absolute inset-x-4 bottom-3 flex items-end justify-between text-snow">
+                    <span className="text-[15px] font-semibold">
+                      {featured.name}
+                    </span>
+                    <span className="text-[15px] font-medium">
+                      {formatPrice(featured.price)}
+                    </span>
+                  </span>
+                </Link>
+              )}
             </div>
           </div>
         )}
@@ -239,7 +345,10 @@ export function ShopHeader({ overlay }: ShopHeaderProps) {
           aria-label="Zatvori"
           tabIndex={-1}
           onClick={close}
-          className={cn("ns-fade fixed inset-0 z-40 cursor-default", panel === "products" && "bg-biscay/25")}
+          className={cn(
+            "ns-fade fixed inset-0 z-40 cursor-default",
+            panel === "products" && "bg-biscay/25",
+          )}
         />
       )}
 
@@ -260,7 +369,15 @@ type HeaderIconProps = {
   className?: string;
 };
 
-function HeaderIcon({ icon, label, onClick, to, count = 0, active, className }: HeaderIconProps) {
+function HeaderIcon({
+  icon,
+  label,
+  onClick,
+  to,
+  count = 0,
+  active,
+  className,
+}: HeaderIconProps) {
   const classes = cn(
     "relative grid size-6 place-items-center transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:scale-110",
     className,
@@ -282,14 +399,26 @@ function HeaderIcon({ icon, label, onClick, to, count = 0, active, className }: 
 
   if (to) {
     return (
-      <Link to={to} aria-label={label} title={label} onClick={onClick} className={classes}>
+      <Link
+        to={to}
+        aria-label={label}
+        title={label}
+        onClick={onClick}
+        className={classes}
+      >
         {content}
       </Link>
     );
   }
 
   return (
-    <button type="button" aria-label={label} aria-expanded={active} onClick={onClick} className={classes}>
+    <button
+      type="button"
+      aria-label={label}
+      aria-expanded={active}
+      onClick={onClick}
+      className={classes}
+    >
       {content}
     </button>
   );

@@ -2,7 +2,7 @@ import { Reveal } from "@/components/shop/motion/reveal";
 import { ShopButton } from "@/components/shop/ui/button";
 import { Icon } from "@/components/shop/ui/icon";
 import { useShopUi } from "@/components/shop/shop-ui-context";
-import { footerColumns } from "@/data/shop";
+import { footerColumns } from "@/data/site";
 import { useInView } from "@/hooks/use-in-view";
 import { cn } from "@/utils";
 import { type CSSProperties, type FormEvent, useRef, useState } from "react";
@@ -36,15 +36,17 @@ export function ShopFooter() {
           <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:gap-x-[105px]">
             {footerColumns.map((column, i) => (
               <Reveal key={column.title} index={i}>
-                <h2 className="text-lg leading-[26px] font-semibold tracking-[0.02em]">{column.title}</h2>
+                <h2 className="text-lg leading-[26px] font-semibold tracking-[0.02em]">
+                  {column.title}
+                </h2>
                 <ul className="mt-6 flex flex-col gap-3">
-                  {column.links.map((label) => (
-                    <li key={label}>
+                  {column.links.map((link) => (
+                    <li key={link.label}>
                       <Link
-                        to="/"
+                        to={link.to}
                         className="ns-link ns-link-hidden text-base leading-6 tracking-[0.03em] text-white/75 transition-colors hover:text-aqua"
                       >
-                        {label}
+                        {link.label}
                       </Link>
                     </li>
                   ))}
@@ -54,7 +56,10 @@ export function ShopFooter() {
           </div>
 
           {/* Newsletter + društvene mreže */}
-          <Reveal index={3} className="flex w-full flex-col gap-10 lg:w-[313px] lg:justify-between">
+          <Reveal
+            index={3}
+            className="flex w-full flex-col gap-10 lg:w-[313px] lg:justify-between"
+          >
             <div className="flex flex-col gap-5">
               <h2 className="text-xl leading-[26px] font-semibold tracking-[0.02em]">
                 Budite u toku – prijavite se na naše sedmične novosti
@@ -117,7 +122,10 @@ export function ShopFooter() {
             <span>© 2026 NetSpec</span>
             <span>Sva prava zadržana</span>
           </p>
-          <ul className="flex gap-4 lg:w-[294px] lg:justify-end" aria-label="Načini plaćanja">
+          <ul
+            className="flex gap-4 lg:w-[294px] lg:justify-end"
+            aria-label="Načini plaćanja"
+          >
             {payments.map((payment) => (
               <li
                 key={payment}

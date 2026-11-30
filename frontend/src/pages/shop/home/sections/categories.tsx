@@ -3,7 +3,7 @@ import { Icon } from "@/components/shop/ui/icon";
 import { ShopSection } from "@/components/shop/ui/section";
 import { SectionHeading } from "@/components/shop/ui/section-heading";
 import { type Tint, VisualFrame } from "@/components/shop/visuals/visual-frame";
-import { categoryTiles } from "@/data/shop";
+import { categoryTiles } from "@/data/site";
 import { cn } from "@/utils";
 import { Link } from "react-router";
 
@@ -25,17 +25,25 @@ export function Categories() {
           return (
             <Reveal
               as="li"
-              key={tile.id}
+              key={tile.slug}
               variant="clip"
               index={large ? i : i - 2}
               className={cn("h-[180px] lg:h-[320px]", large && "lg:col-span-2")}
             >
-              <Link to="/#najprodavanije" className="ns-tile relative block h-full overflow-hidden rounded-xl text-snow">
+              <Link
+                to={`/kategorija/${tile.slug}`}
+                className="ns-tile relative block h-full overflow-hidden rounded-xl text-snow"
+              >
                 <VisualFrame
                   kind={tile.visual}
                   tint={tileTints[i]}
                   className="h-full"
-                  mediaClassName={cn("ns-tile-media", large ? "p-4 lg:py-6 lg:pl-[38%]" : "p-2 pb-12 lg:p-6 lg:pb-16")}
+                  mediaClassName={cn(
+                    "ns-tile-media",
+                    large
+                      ? "p-4 lg:py-6 lg:pl-[38%]"
+                      : "p-2 pb-12 lg:p-6 lg:pb-16",
+                  )}
                 />
                 <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(12,29,73,0)_45%,rgba(12,29,73,0.75)_100%)]" />
                 <span className="ns-tile-label absolute bottom-3 left-3 flex flex-col lg:bottom-6 lg:left-6">
@@ -55,9 +63,14 @@ export function Categories() {
         })}
 
         {/* Posljednja pločica: "Svi proizvodi" – puna plava sa ukrasnim crtežom */}
-        <Reveal as="li" variant="clip" index={3} className="h-[180px] lg:h-[320px]">
+        <Reveal
+          as="li"
+          variant="clip"
+          index={3}
+          className="h-[180px] lg:h-[320px]"
+        >
           <Link
-            to="/#najprodavanije"
+            to="/proizvodi"
             className="ns-tile group/all relative flex h-full flex-col justify-between overflow-hidden rounded-xl bg-biscay-800 p-3 text-snow lg:p-6"
           >
             <svg
@@ -66,11 +79,18 @@ export function Categories() {
               fill="none"
               className="ns-tile-media absolute -right-[22%] -bottom-[28%] w-[105%] text-white/25"
             >
-              <g className="ns-spin-slow" stroke="currentColor" strokeWidth="1.5">
+              <g
+                className="ns-spin-slow"
+                stroke="currentColor"
+                strokeWidth="1.5"
+              >
                 <circle cx="150" cy="150" r="140" strokeDasharray="4 10" />
                 <circle cx="150" cy="150" r="104" />
                 <circle cx="150" cy="150" r="66" strokeDasharray="2 8" />
-                <path d="M150 10v280M10 150h280M51 51l198 198M249 51 51 249" strokeOpacity=".5" />
+                <path
+                  d="M150 10v280M10 150h280M51 51l198 198M249 51 51 249"
+                  strokeOpacity=".5"
+                />
                 {[
                   [150, 10],
                   [290, 150],
@@ -79,7 +99,14 @@ export function Categories() {
                   [224, 76],
                   [76, 224],
                 ].map(([cx, cy]) => (
-                  <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="6" fill="#00fff0" stroke="none" />
+                  <circle
+                    key={`${cx}-${cy}`}
+                    cx={cx}
+                    cy={cy}
+                    r="6"
+                    fill="#00fff0"
+                    stroke="none"
+                  />
                 ))}
               </g>
             </svg>

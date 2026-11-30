@@ -1,30 +1,123 @@
 import { Reveal } from "@/components/shop/motion/reveal";
 import { type Tint, VisualFrame } from "@/components/shop/visuals/visual-frame";
-import type { Product } from "@/data/shop";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { deviceKindFor } from "@/lib/shop-visual";
+import type { ShopProductDetail } from "@/types/shop";
 import { cn } from "@/utils";
-import { type PointerEvent, useRef } from "react";
+import { type PointerEvent, useRef, useState } from "react";
 
-type Shot = { tint: Tint; zoom: number; focus: string; label: string; className: string };
+type Shot = {
+  tint: Tint;
+  zoom: number;
+  focus: string;
+  label: string;
+  className: string;
+};
 
-// Pet kadrova istog uređaja (Figma: Gallery) – kad stignu fotografije, ovdje idu njihove putanje.
+// Kadrovi crteža; koriste se dok proizvod nema nijednu fotografiju.
 const shots: Shot[] = [
-  { tint: "sky", zoom: 1, focus: "50% 50%", label: "prednja strana", className: "aspect-[646/560] col-span-2" },
-  { tint: "ice", zoom: 1.9, focus: "18% 78%", label: "detalj – LED diode", className: "aspect-[313/286]" },
-  { tint: "mist", zoom: 1.9, focus: "85% 20%", label: "detalj – antene", className: "aspect-[313/286]" },
-  { tint: "ocean", zoom: 1.15, focus: "50% 60%", label: "u radnom okruženju", className: "aspect-[646/438] col-span-2" },
-  { tint: "navy", zoom: 1.5, focus: "80% 80%", label: "detalj – portovi", className: "aspect-[646/438] col-span-2 max-lg:hidden" },
+  {
+    tint: "sky",
+    zoom: 1,
+    focus: "50% 50%",
+    label: "prednja strana",
+    className: "aspect-[646/560] col-span-2",
+  },
+  {
+    tint: "ice",
+    zoom: 1.9,
+    focus: "18% 78%",
+    label: "detalj – prednja ploča",
+    className: "aspect-[313/286]",
+  },
+  {
+    tint: "mist",
+    zoom: 1.9,
+    focus: "85% 20%",
+    label: "detalj – gornja strana",
+    className: "aspect-[313/286]",
+  },
+  {
+    tint: "ocean",
+    zoom: 1.15,
+    focus: "50% 60%",
+    label: "u radnom okruženju",
+    className: "aspect-[646/438] col-span-2",
+  },
+  {
+    tint: "navy",
+    zoom: 1.5,
+    focus: "80% 80%",
+    label: "detalj – portovi",
+    className: "aspect-[646/438] col-span-2 max-lg:hidden",
+  },
 ];
 
 type GalleryProps = {
-  product: Product;
+  product: ShopProductDetail;
 };
 
 export function Gallery({ product }: GalleryProps) {
+  const [active, setActive] = useState(0);
+
+  // Ima fotografija → velika slika i sličice ispod
+  if (product.imagePaths.length > 0) {
+    const main =
+      product.imagePaths[Math.min(active, product.imagePaths.length - 1)];
+
+    return (
+      <div className="flex flex-col gap-3 lg:gap-5">
+        <Reveal
+          variant="clip"
+          className="aspect-[646/560] overflow-hidden rounded-xl bg-white"
+        >
+          <img
+            src={main}
+            alt={product.name}
+            className="size-full object-contain p-6 lg:p-12"
+          />
+        </Reveal>
+
+        {product.imagePaths.length > 1 && (
+          <ul className="grid grid-cols-4 gap-3 lg:gap-5">
+            {product.imagePaths.map((path, i) => (
+              <li key={path}>
+                <button
+                  type="button"
+                  aria-label={`Slika ${i + 1}`}
+                  aria-pressed={i === active}
+                  onClick={() => setActive(i)}
+                  className={cn(
+                    "aspect-square w-full overflow-hidden rounded-xl border bg-white transition-colors",
+                    i === active
+                      ? "border-biscay"
+                      : "border-shop-line hover:border-biscay",
+                  )}
+                >
+                  <img
+                    src={path}
+                    alt=""
+                    className="size-full object-contain p-2"
+                  />
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    );
+  }
+
+  // Nema fotografija → mozaik kadrova crteža
   return (
     <div className="grid grid-cols-2 gap-3 lg:gap-5">
       {shots.map((shot, i) => (
-        <Reveal key={shot.label} variant="clip" index={i < 3 ? i : 0} className={shot.className}>
+        <Reveal
+          key={shot.label}
+          variant="clip"
+          index={i < 3 ? i : 0}
+          className={shot.className}
+        >
           <ZoomTile shot={shot} product={product} priority={i === 0} />
         </Reveal>
       ))}
@@ -34,7 +127,7 @@ export function Gallery({ product }: GalleryProps) {
 
 type ZoomTileProps = {
   shot: Shot;
-  product: Product;
+  product: ShopProductDetail;
   priority: boolean;
 };
 
@@ -63,9 +156,12 @@ function ZoomTile({ shot, product, priority }: ZoomTileProps) {
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
     >
-      <div ref={ref} className="h-full transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform">
+      <div
+        ref={ref}
+        className="h-full transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform"
+      >
         <VisualFrame
-          kind={product.visual}
+          kind={deviceKindFor(product.categoryIcon)}
           tint={shot.tint}
           zoom={shot.zoom}
           focus={shot.focus}

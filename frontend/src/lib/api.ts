@@ -15,7 +15,11 @@ export class ApiError extends Error {
   // Greške validacije po poljima (iz [ApiController] → 400), npr. { firstName: ["..."] }
   fieldErrors: Record<string, string[]>;
 
-  constructor(status: number, message: string, fieldErrors: Record<string, string[]> = {}) {
+  constructor(
+    status: number,
+    message: string,
+    fieldErrors: Record<string, string[]> = {},
+  ) {
     super(message);
     this.status = status;
     this.fieldErrors = fieldErrors;
@@ -51,7 +55,10 @@ export async function apiRequest<T>(
 }
 
 // Slanje fajla. Fajl nije tekst, pa ovdje ne ide JSON nego FormData.
-export async function apiUpload<T>(path: string, formData: FormData): Promise<T> {
+export async function apiUpload<T>(
+  path: string,
+  formData: FormData,
+): Promise<T> {
   const headers: Record<string, string> = { Accept: "application/json" };
 
   const token = tokenStorage.get();
@@ -97,7 +104,9 @@ function normalizeFieldErrors(errors: unknown): Record<string, string[]> {
   }
 
   const result: Record<string, string[]> = {};
-  for (const [key, messages] of Object.entries(errors as Record<string, string[]>)) {
+  for (const [key, messages] of Object.entries(
+    errors as Record<string, string[]>,
+  )) {
     const field = key.charAt(0).toLowerCase() + key.slice(1);
     result[field] = messages;
   }

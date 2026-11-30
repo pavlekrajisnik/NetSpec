@@ -1,12 +1,12 @@
 import { PageMeta } from "@/components/shared/page-meta";
 import { Reveal } from "@/components/shop/motion/reveal";
-import { ProductCard } from "@/components/shop/product/product-card";
+import { CatalogCard } from "@/components/shop/product/catalog-card";
 import { useShopUi } from "@/components/shop/shop-ui-context";
 import { ShopButton } from "@/components/shop/ui/button";
 import { EmptyState } from "@/components/shop/ui/empty-state";
 import { PageIntro } from "@/components/shop/ui/page-intro";
 import { ShopSection } from "@/components/shop/ui/section";
-import { type Product, findProduct } from "@/data/shop";
+import { useProductsBySlugs } from "@/hooks/use-catalog";
 
 function countLabel(count: number) {
   if (count === 1) return "1 sačuvan proizvod";
@@ -17,18 +17,33 @@ function countLabel(count: number) {
 export default function WishlistPage() {
   const { wishlist, toggleWish, addToCart, notify } = useShopUi();
 
-  // u skladištu čuvamo samo slugove; ovdje ih pretvaramo u prave proizvode
-  const items = wishlist.map(findProduct).filter((product): product is Product => product !== undefined);
+  // U skladištu čuvamo samo slugove; prave proizvode dovlačimo iz baze
+  const { products: items, isLoading } = useProductsBySlugs(wishlist);
   const available = items.filter((product) => product.status === "ACTIVE");
 
+  /** Korpi, željama i poređenju treba samo ovoliko podataka. */
+  const asItem = (product: (typeof items)[number]) => ({
+    slug: product.slug,
+    name: product.name,
+    status: product.status,
+    category: product.categorySlug,
+    categoryName: product.categoryName,
+  });
+
   function addAllToCart() {
-    available.forEach((product) => addToCart(product));
-    notify("Dodano u korpu", `${available.length} × proizvod iz liste želja`, { to: "/cart", toLabel: "Pogledaj korpu" });
+    available.forEach((product) => addToCart(asItem(product)));
+    notify("Dodano u korpu", `${available.length} × proizvod iz liste želja`, {
+      to: "/cart",
+      toLabel: "Pogledaj korpu",
+    });
   }
 
   return (
     <ShopSection className="flex flex-col gap-8 !pt-6 lg:gap-12">
-      <PageMeta title="Lista želja – NetSpec" description="Proizvodi koje ste sačuvali za kasnije." />
+      <PageMeta
+        title="Lista želja – NetSpec"
+        description="Proizvodi koje ste sačuvali za kasnije."
+      />
       <PageIntro
         title="Lista želja"
         subtitle={items.length > 0 ? countLabel(items.length) : undefined}
@@ -37,12 +52,18 @@ export default function WishlistPage() {
             <>
               <button
                 type="button"
-                onClick={() => items.forEach((product) => toggleWish(product))}
+                onClick={() =>
+                  items.forEach((product) => toggleWish(asItem(product)))
+                }
                 className="ns-link ns-link-hidden text-base font-semibold text-biscay"
               >
                 Isprazni listu
               </button>
-              <ShopButton variant="secondary" disabled={available.length === 0} onClick={addAllToCart}>
+              <ShopButton
+                variant="secondary"
+                disabled={available.length === 0}
+                onClick={addAllToCart}
+              >
                 Sve u korpu
               </ShopButton>
             </>
@@ -50,7 +71,9 @@ export default function WishlistPage() {
         }
       />
 
-      {items.length === 0 ? (
+      {isLoading ? (
+        <p className="text-sm text-shop-mute">Učitavanje…</p>
+      ) : items.length === 0 ? (
         <EmptyState
           icon="heart"
           title="Lista želja je prazna"
@@ -60,7 +83,7 @@ export default function WishlistPage() {
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {items.map((product, i) => (
             <Reveal as="li" key={product.slug} index={i % 4}>
-              <ProductCard product={product} />
+              <CatalogCard product={product} />
             </Reveal>
           ))}
         </ul>

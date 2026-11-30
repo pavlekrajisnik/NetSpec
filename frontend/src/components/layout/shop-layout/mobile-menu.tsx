@@ -3,7 +3,8 @@ import { Icon } from "@/components/shop/ui/icon";
 import { Logo } from "@/components/shop/ui/logo";
 import { useShopUi } from "@/components/shop/shop-ui-context";
 import { useAuth } from "@/contexts";
-import { categoryTiles, navLinks } from "@/data/shop";
+import { navLinks } from "@/data/site";
+import { useCategories } from "@/hooks/use-catalog";
 import { type CSSProperties, useEffect } from "react";
 import { Link } from "react-router";
 
@@ -15,9 +16,20 @@ type MobileMenuProps = {
 export function MobileMenu({ onClose }: MobileMenuProps) {
   const { user, isAdmin, logout } = useAuth();
   const { wishlist, compare, cartCount } = useShopUi();
+  const categories = useCategories();
   const shortcuts = [
-    { to: "/wishlist", icon: "heart", label: "Lista želja", count: wishlist.length },
-    { to: "/compare", icon: "scale", label: "Poređenje", count: compare.length },
+    {
+      to: "/wishlist",
+      icon: "heart",
+      label: "Lista želja",
+      count: wishlist.length,
+    },
+    {
+      to: "/compare",
+      icon: "scale",
+      label: "Poređenje",
+      count: compare.length,
+    },
     { to: "/cart", icon: "bag", label: "Korpa", count: cartCount },
   ] as const;
 
@@ -38,16 +50,27 @@ export function MobileMenu({ onClose }: MobileMenuProps) {
       className="ns-mobile-menu fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-biscay text-snow lg:hidden"
     >
       <div className="flex h-[52px] shrink-0 items-center justify-between px-[15px]">
-        <button type="button" aria-label="Zatvori meni" onClick={onClose} className="grid size-6 place-items-center">
+        <button
+          type="button"
+          aria-label="Zatvori meni"
+          onClick={onClose}
+          className="grid size-6 place-items-center"
+        >
           <Icon name="close" />
         </button>
         <Logo className="origin-right scale-[0.8]" />
       </div>
 
-      <nav aria-label="Mobilna navigacija" className="flex flex-1 flex-col gap-10 px-5 pt-8 pb-10">
+      <nav
+        aria-label="Mobilna navigacija"
+        className="flex flex-1 flex-col gap-10 px-5 pt-8 pb-10"
+      >
         <ul className="flex flex-col">
           {navLinks.map((link, i) => (
-            <li key={link.label} className="overflow-hidden border-b border-white/15">
+            <li
+              key={link.label}
+              className="overflow-hidden border-b border-white/15"
+            >
               <Link
                 to={link.to}
                 onClick={onClose}
@@ -61,21 +84,27 @@ export function MobileMenu({ onClose }: MobileMenuProps) {
           ))}
         </ul>
 
-        <ul className="ns-rise flex flex-wrap gap-2" style={{ "--d": "600ms" } as CSSProperties}>
-          {categoryTiles.map((tile) => (
-            <li key={tile.id}>
+        <ul
+          className="ns-rise flex flex-wrap gap-2"
+          style={{ "--d": "600ms" } as CSSProperties}
+        >
+          {categories.map((category) => (
+            <li key={category.id}>
               <Link
-                to="/#kategorije"
+                to={`/kategorija/${category.slug}`}
                 onClick={onClose}
                 className="block rounded-full border border-white/30 px-4 py-2 text-sm font-semibold"
               >
-                {tile.title}
+                {category.name}
               </Link>
             </li>
           ))}
         </ul>
 
-        <ul className="ns-rise grid grid-cols-3 gap-2" style={{ "--d": "650ms" } as CSSProperties}>
+        <ul
+          className="ns-rise grid grid-cols-3 gap-2"
+          style={{ "--d": "650ms" } as CSSProperties}
+        >
           {shortcuts.map((item) => (
             <li key={item.to}>
               <Link
@@ -86,22 +115,35 @@ export function MobileMenu({ onClose }: MobileMenuProps) {
                 <Icon name={item.icon} />
                 <span>
                   {item.label}
-                  {item.count > 0 && <span className="text-aqua"> ({item.count})</span>}
+                  {item.count > 0 && (
+                    <span className="text-aqua"> ({item.count})</span>
+                  )}
                 </span>
               </Link>
             </li>
           ))}
         </ul>
 
-        <div className="ns-rise mt-auto flex flex-col gap-3" style={{ "--d": "700ms" } as CSSProperties}>
+        <div
+          className="ns-rise mt-auto flex flex-col gap-3"
+          style={{ "--d": "700ms" } as CSSProperties}
+        >
           {user ? (
             <>
               <p className="text-white/70">Zdravo, {user.firstName}</p>
-              <Link to="/profil" onClick={onClose} className="font-semibold text-aqua underline underline-offset-4">
+              <Link
+                to="/profil"
+                onClick={onClose}
+                className="font-semibold text-aqua underline underline-offset-4"
+              >
                 Moj profil
               </Link>
               {isAdmin && (
-                <Link to="/admin" onClick={onClose} className="font-semibold text-aqua underline underline-offset-4">
+                <Link
+                  to="/admin"
+                  onClick={onClose}
+                  className="font-semibold text-aqua underline underline-offset-4"
+                >
                   Admin panel
                 </Link>
               )}
@@ -121,7 +163,11 @@ export function MobileMenu({ onClose }: MobileMenuProps) {
               <ShopButton to="/login" size="lg" block>
                 Prijava
               </ShopButton>
-              <Link to="/register" onClick={onClose} className="py-2 text-center font-semibold underline underline-offset-4">
+              <Link
+                to="/register"
+                onClick={onClose}
+                className="py-2 text-center font-semibold underline underline-offset-4"
+              >
                 Registracija
               </Link>
             </>

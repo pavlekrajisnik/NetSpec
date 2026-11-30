@@ -1,4 +1,4 @@
-import type { DeviceKind } from "@/data/shop";
+import type { DeviceKind } from "@/lib/shop-visual";
 import { cn } from "@/utils";
 import { type CSSProperties, type ReactNode, useId } from "react";
 
@@ -21,8 +21,18 @@ const led = (i: number) => ({ "--i": i }) as CSSProperties;
 
 type Ids = { body: string; dark: string; shadow: string; metal: string };
 
-function Shadow({ ids, cy = 256, rx = 150 }: { ids: Ids; cy?: number; rx?: number }) {
-  return <ellipse cx="200" cy={cy} rx={rx} ry="13" fill={`url(#${ids.shadow})`} />;
+function Shadow({
+  ids,
+  cy = 256,
+  rx = 150,
+}: {
+  ids: Ids;
+  cy?: number;
+  rx?: number;
+}) {
+  return (
+    <ellipse cx="200" cy={cy} rx={rx} ry="13" fill={`url(#${ids.shadow})`} />
+  );
 }
 
 function Router({ ids }: { ids: Ids }) {
@@ -37,19 +47,64 @@ function Router({ ids }: { ids: Ids }) {
       <Shadow ids={ids} />
       {antennas.map(({ x, angle }) => (
         <g key={x} transform={`rotate(${angle} ${x} 190)`}>
-          <rect x={x - 7} y="52" width="14" height="142" rx="7" fill={`url(#${ids.dark})`} />
+          <rect
+            x={x - 7}
+            y="52"
+            width="14"
+            height="142"
+            rx="7"
+            fill={`url(#${ids.dark})`}
+          />
           <rect x={x - 7} y="52" width="14" height="20" rx="7" fill={OCEAN} />
           <rect x={x - 9} y="176" width="18" height="16" rx="4" fill={NAVY} />
         </g>
       ))}
       <path d="M74 178h252l26 24H48l26-24Z" fill="#ffffff" />
-      <path d="M96 186h208M88 193h224" stroke={EDGE} strokeWidth="2" strokeLinecap="round" />
-      <rect x="48" y="200" width="304" height="50" rx="10" fill={`url(#${ids.body})`} />
-      <rect x="48" y="200" width="304" height="50" rx="10" fill="none" stroke={EDGE} />
+      <path
+        d="M96 186h208M88 193h224"
+        stroke={EDGE}
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+      <rect
+        x="48"
+        y="200"
+        width="304"
+        height="50"
+        rx="10"
+        fill={`url(#${ids.body})`}
+      />
+      <rect
+        x="48"
+        y="200"
+        width="304"
+        height="50"
+        rx="10"
+        fill="none"
+        stroke={EDGE}
+      />
       {[0, 1, 2, 3, 4, 5].map((i) => (
-        <circle key={i} className="ns-led" style={led(i)} cx={78 + i * 15} cy="225" r="3.2" fill={AQUA} stroke={OCEAN} strokeWidth=".8" />
+        <circle
+          key={i}
+          className="ns-led"
+          style={led(i)}
+          cx={78 + i * 15}
+          cy="225"
+          r="3.2"
+          fill={AQUA}
+          stroke={OCEAN}
+          strokeWidth=".8"
+        />
       ))}
-      <rect x="236" y="219" width="88" height="12" rx="6" fill={NAVY} opacity=".12" />
+      <rect
+        x="236"
+        y="219"
+        width="88"
+        height="12"
+        rx="6"
+        fill={NAVY}
+        opacity=".12"
+      />
       <rect x="296" y="221" width="24" height="8" rx="4" fill={OCEAN} />
     </>
   );
@@ -65,12 +120,43 @@ function Switch({ ids }: { ids: Ids }) {
       <circle cx="29" cy="180" r="3" fill="#fff" />
       <circle cx="371" cy="140" r="3" fill="#fff" />
       <circle cx="371" cy="180" r="3" fill="#fff" />
-      <rect x="36" y="116" width="328" height="88" rx="8" fill={`url(#${ids.body})`} stroke={EDGE} />
-      <path d="M44 122h312" stroke="#fff" strokeWidth="2" strokeLinecap="round" />
+      <rect
+        x="36"
+        y="116"
+        width="328"
+        height="88"
+        rx="8"
+        fill={`url(#${ids.body})`}
+        stroke={EDGE}
+      />
+      <path
+        d="M44 122h312"
+        stroke="#fff"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
       {[0, 1, 2].map((i) => (
-        <circle key={i} className="ns-led" style={led(i * 2)} cx="56" cy={140 + i * 12} r="2.6" fill={AQUA} stroke={OCEAN} strokeWidth=".7" />
+        <circle
+          key={i}
+          className="ns-led"
+          style={led(i * 2)}
+          cx="56"
+          cy={140 + i * 12}
+          r="2.6"
+          fill={AQUA}
+          stroke={OCEAN}
+          strokeWidth=".7"
+        />
       ))}
-      <rect x="50" y="178" width="22" height="8" rx="4" fill={NAVY} opacity=".15" />
+      <rect
+        x="50"
+        y="178"
+        width="22"
+        height="8"
+        rx="4"
+        fill={NAVY}
+        opacity=".15"
+      />
       {Array.from({ length: 24 }, (_, i) => {
         const column = i % 12;
         const row = Math.floor(i / 12);
@@ -79,12 +165,29 @@ function Switch({ ids }: { ids: Ids }) {
         return (
           <g key={i}>
             <rect x={x} y={y} width="14" height="20" rx="2" fill={NAVY} />
-            <rect className="ns-led" style={led(i)} x={x + 2} y={y + 2} width="4" height="2.5" rx="1" fill={AQUA} />
+            <rect
+              className="ns-led"
+              style={led(i)}
+              x={x + 2}
+              y={y + 2}
+              width="4"
+              height="2.5"
+              rx="1"
+              fill={AQUA}
+            />
           </g>
         );
       })}
       {Array.from({ length: 8 }, (_, i) => (
-        <rect key={i} x={300 + (i % 4) * 14} y={134 + Math.floor(i / 4) * 30} width="11" height="20" rx="2" fill={OCEAN} />
+        <rect
+          key={i}
+          x={300 + (i % 4) * 14}
+          y={134 + Math.floor(i / 4) * 30}
+          width="11"
+          height="20"
+          rx="2"
+          fill={OCEAN}
+        />
       ))}
     </>
   );
@@ -107,9 +210,35 @@ function AccessPoint({ ids }: { ids: Ids }) {
       ))}
       <ellipse cx="200" cy="196" rx="132" ry="48" fill={EDGE} />
       <ellipse cx="200" cy="184" rx="132" ry="48" fill={`url(#${ids.body})`} />
-      <ellipse cx="200" cy="184" rx="132" ry="48" fill="none" stroke="#fff" strokeWidth="2" />
-      <ellipse className="ns-led" cx="200" cy="184" rx="66" ry="24" fill="none" stroke={AQUA} strokeWidth="4" />
-      <ellipse cx="200" cy="184" rx="66" ry="24" fill="none" stroke={OCEAN} strokeWidth="1" opacity=".5" />
+      <ellipse
+        cx="200"
+        cy="184"
+        rx="132"
+        ry="48"
+        fill="none"
+        stroke="#fff"
+        strokeWidth="2"
+      />
+      <ellipse
+        className="ns-led"
+        cx="200"
+        cy="184"
+        rx="66"
+        ry="24"
+        fill="none"
+        stroke={AQUA}
+        strokeWidth="4"
+      />
+      <ellipse
+        cx="200"
+        cy="184"
+        rx="66"
+        ry="24"
+        fill="none"
+        stroke={OCEAN}
+        strokeWidth="1"
+        opacity=".5"
+      />
       <ellipse cx="200" cy="184" rx="10" ry="4" fill={NAVY} />
     </>
   );
@@ -119,23 +248,69 @@ function Sfp({ ids }: { ids: Ids }) {
   return (
     <>
       <Shadow ids={ids} cy={236} rx={140} />
-      <path d="M322 118c40-4 62-30 44-66" fill="none" stroke={OCEAN} strokeWidth="6" strokeLinecap="round" />
-      <path d="M326 140c52 2 84-34 62-80" fill="none" stroke={AQUA} strokeWidth="6" strokeLinecap="round" />
-      <path d="M326 140c52 2 84-34 62-80" fill="none" stroke={OCEAN} strokeWidth="1" opacity=".5" />
+      <path
+        d="M322 118c40-4 62-30 44-66"
+        fill="none"
+        stroke={OCEAN}
+        strokeWidth="6"
+        strokeLinecap="round"
+      />
+      <path
+        d="M326 140c52 2 84-34 62-80"
+        fill="none"
+        stroke={AQUA}
+        strokeWidth="6"
+        strokeLinecap="round"
+      />
+      <path
+        d="M326 140c52 2 84-34 62-80"
+        fill="none"
+        stroke={OCEAN}
+        strokeWidth="1"
+        opacity=".5"
+      />
       <g transform="rotate(-10 200 150)">
         <rect x="58" y="138" width="24" height="26" rx="2" fill="#d9b25c" />
         {[0, 1, 2, 3].map((i) => (
-          <rect key={i} x="60" y={141 + i * 6} width="14" height="3" fill="#a9822f" />
+          <rect
+            key={i}
+            x="60"
+            y={141 + i * 6}
+            width="14"
+            height="3"
+            fill="#a9822f"
+          />
         ))}
-        <rect x="80" y="126" width="212" height="50" rx="6" fill={`url(#${ids.metal})`} stroke={EDGE} />
+        <rect
+          x="80"
+          y="126"
+          width="212"
+          height="50"
+          rx="6"
+          fill={`url(#${ids.metal})`}
+          stroke={EDGE}
+        />
         <rect x="108" y="135" width="124" height="32" rx="3" fill="#fff" />
         <rect x="116" y="142" width="62" height="5" rx="2.5" fill={NAVY} />
         <rect x="116" y="152" width="94" height="4" rx="2" fill={EDGE} />
-        <rect x="246" y="136" width="30" height="30" rx="3" fill={AQUA} opacity=".9" />
+        <rect
+          x="246"
+          y="136"
+          width="30"
+          height="30"
+          rx="3"
+          fill={AQUA}
+          opacity=".9"
+        />
         <rect x="290" y="120" width="40" height="62" rx="5" fill={NAVY} />
         <rect x="298" y="128" width="24" height="20" rx="2" fill="#0a1736" />
         <rect x="298" y="154" width="24" height="20" rx="2" fill="#0a1736" />
-        <path d="M286 122h48" stroke={OCEAN} strokeWidth="5" strokeLinecap="round" />
+        <path
+          d="M286 122h48"
+          stroke={OCEAN}
+          strokeWidth="5"
+          strokeLinecap="round"
+        />
       </g>
     </>
   );
@@ -157,12 +332,33 @@ function Cable({ ids }: { ids: Ids }) {
           strokeWidth="9"
         />
       ))}
-      <path d="M292 172c44 6 58 34 34 58" fill="none" stroke={OCEAN} strokeWidth="9" strokeLinecap="round" />
+      <path
+        d="M292 172c44 6 58 34 34 58"
+        fill="none"
+        stroke={OCEAN}
+        strokeWidth="9"
+        strokeLinecap="round"
+      />
       <g transform="rotate(38 318 236)">
         <rect x="298" y="222" width="20" height="26" rx="3" fill={NAVY} />
-        <rect x="314" y="218" width="42" height="34" rx="4" fill="#f4f7fc" stroke={EDGE} />
+        <rect
+          x="314"
+          y="218"
+          width="42"
+          height="34"
+          rx="4"
+          fill="#f4f7fc"
+          stroke={EDGE}
+        />
         {[0, 1, 2, 3, 4, 5].map((i) => (
-          <rect key={i} x="342" y={222 + i * 4.5} width="12" height="2.5" fill="#d9b25c" />
+          <rect
+            key={i}
+            x="342"
+            y={222 + i * 4.5}
+            width="12"
+            height="2.5"
+            fill="#d9b25c"
+          />
         ))}
         <rect x="320" y="212" width="20" height="8" rx="2" fill={EDGE} />
       </g>
@@ -176,14 +372,40 @@ function Antenna({ ids }: { ids: Ids }) {
   return (
     <>
       <Shadow ids={ids} cy={262} rx={90} />
-      <rect x="192" y="150" width="16" height="108" rx="4" fill={`url(#${ids.dark})`} />
+      <rect
+        x="192"
+        y="150"
+        width="16"
+        height="108"
+        rx="4"
+        fill={`url(#${ids.dark})`}
+      />
       <rect x="176" y="250" width="48" height="10" rx="5" fill={NAVY} />
       <rect x="180" y="176" width="40" height="22" rx="5" fill={OCEAN} />
       <circle cx="200" cy="122" r="92" fill={EDGE} />
       <circle cx="200" cy="118" r="92" fill={`url(#${ids.body})`} />
-      <circle cx="200" cy="118" r="92" fill="none" stroke="#fff" strokeWidth="2" />
-      <circle cx="200" cy="118" r="62" fill="none" stroke={EDGE} strokeWidth="2" />
-      <path d="M200 118 140 62M200 118l60-56M200 118v78" stroke="#9fb0cb" strokeWidth="3" strokeLinecap="round" />
+      <circle
+        cx="200"
+        cy="118"
+        r="92"
+        fill="none"
+        stroke="#fff"
+        strokeWidth="2"
+      />
+      <circle
+        cx="200"
+        cy="118"
+        r="62"
+        fill="none"
+        stroke={EDGE}
+        strokeWidth="2"
+      />
+      <path
+        d="M200 118 140 62M200 118l60-56M200 118v78"
+        stroke="#9fb0cb"
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
       <circle cx="200" cy="118" r="15" fill={NAVY} />
       <circle className="ns-led" cx="200" cy="118" r="5" fill={AQUA} />
       {[0, 1].map((i) => (
@@ -205,19 +427,52 @@ function Rack({ ids }: { ids: Ids }) {
   return (
     <>
       <Shadow ids={ids} cy={272} rx={110} />
-      <rect x="116" y="26" width="168" height="240" rx="9" fill={`url(#${ids.dark})`} />
+      <rect
+        x="116"
+        y="26"
+        width="168"
+        height="240"
+        rx="9"
+        fill={`url(#${ids.dark})`}
+      />
       <rect x="128" y="38" width="144" height="216" rx="4" fill="#0a1736" />
       {Array.from({ length: 8 }, (_, i) => {
         const y = 46 + i * 26;
         const filled = i !== 3 && i !== 6;
         return (
           <g key={i} opacity={filled ? 1 : 0.35}>
-            <rect x="136" y={y} width="128" height="19" rx="2" fill={filled ? "#eef2f9" : OCEAN} />
+            <rect
+              x="136"
+              y={y}
+              width="128"
+              height="19"
+              rx="2"
+              fill={filled ? "#eef2f9" : OCEAN}
+            />
             {filled &&
               [0, 1, 2, 3, 4, 5, 6, 7].map((p) => (
-                <rect key={p} x={160 + p * 11} y={y + 6} width="8" height="7" rx="1" fill={NAVY} />
+                <rect
+                  key={p}
+                  x={160 + p * 11}
+                  y={y + 6}
+                  width="8"
+                  height="7"
+                  rx="1"
+                  fill={NAVY}
+                />
               ))}
-            {filled && <circle className="ns-led" style={led(i)} cx="146" cy={y + 9.5} r="2.4" fill={AQUA} stroke={OCEAN} strokeWidth=".6" />}
+            {filled && (
+              <circle
+                className="ns-led"
+                style={led(i)}
+                cx="146"
+                cy={y + 9.5}
+                r="2.4"
+                fill={AQUA}
+                stroke={OCEAN}
+                strokeWidth=".6"
+              />
+            )}
           </g>
         );
       })}
@@ -232,19 +487,71 @@ function Firewall({ ids }: { ids: Ids }) {
     <>
       <Shadow ids={ids} cy={236} rx={150} />
       <path d="M84 132h232l22 22H62l22-22Z" fill="#fff" />
-      <rect x="62" y="152" width="276" height="70" rx="10" fill={`url(#${ids.body})`} stroke={EDGE} />
-      <path d="M104 166 86 172v13c0 11 7 19 18 23 11-4 18-12 18-23v-13l-18-6Z" fill={NAVY} />
-      <path d="m96 187 6 6 11-12" fill="none" stroke={AQUA} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <rect
+        x="62"
+        y="152"
+        width="276"
+        height="70"
+        rx="10"
+        fill={`url(#${ids.body})`}
+        stroke={EDGE}
+      />
+      <path
+        d="M104 166 86 172v13c0 11 7 19 18 23 11-4 18-12 18-23v-13l-18-6Z"
+        fill={NAVY}
+      />
+      <path
+        d="m96 187 6 6 11-12"
+        fill="none"
+        stroke={AQUA}
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
       {[0, 1, 2, 3, 4, 5].map((i) => (
         <g key={i}>
-          <rect x={150 + i * 24} y="176" width="18" height="24" rx="2" fill={i < 2 ? OCEAN : NAVY} />
-          <rect className="ns-led" style={led(i)} x={152 + i * 24} y="178" width="5" height="3" rx="1" fill={AQUA} />
+          <rect
+            x={150 + i * 24}
+            y="176"
+            width="18"
+            height="24"
+            rx="2"
+            fill={i < 2 ? OCEAN : NAVY}
+          />
+          <rect
+            className="ns-led"
+            style={led(i)}
+            x={152 + i * 24}
+            y="178"
+            width="5"
+            height="3"
+            rx="1"
+            fill={AQUA}
+          />
         </g>
       ))}
       {[0, 1, 2].map((i) => (
-        <circle key={i} className="ns-led" style={led(i + 3)} cx={304 + i * 10} cy="168" r="2.6" fill={AQUA} stroke={OCEAN} strokeWidth=".7" />
+        <circle
+          key={i}
+          className="ns-led"
+          style={led(i + 3)}
+          cx={304 + i * 10}
+          cy="168"
+          r="2.6"
+          fill={AQUA}
+          stroke={OCEAN}
+          strokeWidth=".7"
+        />
       ))}
-      <rect x="300" y="192" width="26" height="8" rx="4" fill={NAVY} opacity=".14" />
+      <rect
+        x="300"
+        y="192"
+        width="26"
+        height="8"
+        rx="4"
+        fill={NAVY}
+        opacity=".14"
+      />
     </>
   );
 }

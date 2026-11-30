@@ -3,11 +3,17 @@ import { Magnetic } from "@/components/shop/motion/magnetic";
 import { SplitText } from "@/components/shop/motion/split-text";
 import { ShopButton } from "@/components/shop/ui/button";
 import { DeviceVisual } from "@/components/shop/visuals/device-visual";
-import { heroSlides } from "@/data/shop";
+import { heroSlides } from "@/data/site";
 import { useParallax } from "@/hooks/use-parallax";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { cn } from "@/utils";
-import { type CSSProperties, type PointerEvent, type TouchEvent, useRef, useState } from "react";
+import {
+  type CSSProperties,
+  type PointerEvent,
+  type TouchEvent,
+  useRef,
+  useState,
+} from "react";
 
 const SLIDE_DURATION = 6500; // ms koliko jedan slajd stoji prije automatskog prelaza
 
@@ -22,15 +28,22 @@ export function Hero() {
   // --parallax na sekciji: pozadina i uređaj se pri skrolu kreću različitim brzinama
   useParallax(sectionRef);
 
-  const go = (next: number) => setIndex((next + heroSlides.length) % heroSlides.length);
+  const go = (next: number) =>
+    setIndex((next + heroSlides.length) % heroSlides.length);
 
   // Miš pomjera slojeve na različite daljine → osjećaj dubine (samo miš, ne dodir)
   function handlePointerMove(event: PointerEvent<HTMLElement>) {
     const section = sectionRef.current;
     if (!section || reduced || event.pointerType !== "mouse") return;
     const rect = section.getBoundingClientRect();
-    section.style.setProperty("--px", ((event.clientX - rect.left) / rect.width - 0.5).toFixed(3));
-    section.style.setProperty("--py", ((event.clientY - rect.top) / rect.height - 0.5).toFixed(3));
+    section.style.setProperty(
+      "--px",
+      ((event.clientX - rect.left) / rect.width - 0.5).toFixed(3),
+    );
+    section.style.setProperty(
+      "--py",
+      ((event.clientY - rect.top) / rect.height - 0.5).toFixed(3),
+    );
   }
 
   // Prevlačenje prstom lijevo/desno mijenja slajd
@@ -57,7 +70,9 @@ export function Hero() {
         {/* nebo: tamno gore (da se vide bijela slova menija), svijetlo dolje */}
         <div
           className="absolute inset-x-0 -top-[10%] h-[120%] bg-[linear-gradient(180deg,#0b1d4b_0%,#174a94_24%,#5a9be0_48%,#c4ddf8_74%,#eef6ff_100%)]"
-          style={{ transform: "translate3d(0, calc(var(--parallax, 0) * 60px), 0)" }}
+          style={{
+            transform: "translate3d(0, calc(var(--parallax, 0) * 60px), 0)",
+          }}
         />
 
         {/* mrežne linije sa "saobraćajem" koji teče */}
@@ -72,8 +87,14 @@ export function Hero() {
           }}
         >
           <g stroke="#ffffff" strokeOpacity=".35" strokeWidth="1.5">
-            <path className="ns-dash" d="M1440 210C1180 250 1120 380 960 420S700 400 560 300 300 190 0 250" />
-            <path className="ns-dash" d="M1440 520C1260 470 1200 360 1060 330S820 250 760 120 640 0 600 0" />
+            <path
+              className="ns-dash"
+              d="M1440 210C1180 250 1120 380 960 420S700 400 560 300 300 190 0 250"
+            />
+            <path
+              className="ns-dash"
+              d="M1440 520C1260 470 1200 360 1060 330S820 250 760 120 640 0 600 0"
+            />
             <path className="ns-dash" d="M1440 90C1320 150 1260 250 1060 330" />
           </g>
           {[
@@ -84,9 +105,23 @@ export function Hero() {
             [1260, 190],
           ].map(([cx, cy], i) => (
             <g key={i}>
-              <circle className="ns-ring" style={{ "--i": i } as CSSProperties} cx={cx} cy={cy} r="34" stroke="#00fff0" strokeWidth="1.5" />
+              <circle
+                className="ns-ring"
+                style={{ "--i": i } as CSSProperties}
+                cx={cx}
+                cy={cy}
+                r="34"
+                stroke="#00fff0"
+                strokeWidth="1.5"
+              />
               <circle cx={cx} cy={cy} r="5" fill="#00fff0" />
-              <circle cx={cx} cy={cy} r="9" stroke="#ffffff" strokeOpacity=".6" />
+              <circle
+                cx={cx}
+                cy={cy}
+                r="9"
+                stroke="#ffffff"
+                strokeOpacity=".6"
+              />
             </g>
           ))}
         </svg>
@@ -94,7 +129,10 @@ export function Hero() {
         {/* svjetlosni krugovi iza uređaja */}
         <div
           className="absolute top-[12%] right-[-8%] aspect-square w-[70%] rounded-full bg-[radial-gradient(closest-side,rgba(255,255,255,0.55),rgba(255,255,255,0)_70%)] max-lg:top-[2%] max-lg:right-[-30%] max-lg:w-[130%]"
-          style={{ transform: "translate3d(calc(var(--px, 0) * 14px), calc(var(--py, 0) * 10px), 0)" }}
+          style={{
+            transform:
+              "translate3d(calc(var(--px, 0) * 14px), calc(var(--py, 0) * 10px), 0)",
+          }}
         />
 
         {/* uređaji – po jedan za svaki slajd, smjenjuju se pretapanjem */}
@@ -111,7 +149,10 @@ export function Hero() {
             }}
           >
             <div className="ns-hero-device h-full w-full">
-              <DeviceVisual kind={item.visual} className="ns-float h-full w-full drop-shadow-[0_40px_50px_rgba(17,40,96,0.35)]" />
+              <DeviceVisual
+                kind={item.visual}
+                className="ns-float h-full w-full drop-shadow-[0_40px_50px_rgba(17,40,96,0.35)]"
+              />
             </div>
           </div>
         ))}
@@ -125,7 +166,12 @@ export function Hero() {
       <div className="mx-auto w-full max-w-[1440px] px-5 pb-8 md:px-10 lg:pb-[34px] xl:px-16">
         {/* key={index}: novi slajd = novi elementi = animacija ulaska krene ispočetka */}
         <div key={index} className="flex max-w-[646px] flex-col">
-          <SplitText as="h1" text={slide.title} play={ready} className="ns-display ns-h1" />
+          <SplitText
+            as="h1"
+            text={slide.title}
+            play={ready}
+            className="ns-display ns-h1"
+          />
           <p
             className={cn("ns-body mt-4", ready ? "ns-rise" : "opacity-0")}
             style={{ "--d": "350ms" } as CSSProperties}
@@ -145,7 +191,11 @@ export function Hero() {
         </div>
 
         {/* Brojač slajdova: aktivni je "pilula" koja se puni dok slajd traje */}
-        <div className="mt-6 flex items-center justify-center gap-1 lg:mt-[42px] lg:justify-start" role="group" aria-label="Izbor slajda">
+        <div
+          className="mt-6 flex items-center justify-center gap-1 lg:mt-[42px] lg:justify-start"
+          role="group"
+          aria-label="Izbor slajda"
+        >
           {heroSlides.map((item, i) => {
             const active = i === index;
             return (
@@ -157,13 +207,22 @@ export function Hero() {
                 onClick={() => go(i)}
                 className={cn(
                   "relative h-2 overflow-hidden rounded-full transition-[width,background-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] before:absolute before:-inset-3 lg:h-2.5",
-                  active ? "w-8 bg-biscay/25" : "w-2 bg-biscay/35 hover:bg-biscay lg:w-2.5",
+                  active
+                    ? "w-8 bg-biscay/25"
+                    : "w-2 bg-biscay/35 hover:bg-biscay lg:w-2.5",
                 )}
               >
                 {active && (
                   <span
-                    className={cn("absolute inset-0 rounded-full bg-biscay", ready && !reduced && "ns-hero-progress")}
-                    style={{ "--hero-duration": `${SLIDE_DURATION}ms` } as CSSProperties}
+                    className={cn(
+                      "absolute inset-0 rounded-full bg-biscay",
+                      ready && !reduced && "ns-hero-progress",
+                    )}
+                    style={
+                      {
+                        "--hero-duration": `${SLIDE_DURATION}ms`,
+                      } as CSSProperties
+                    }
                     onAnimationEnd={() => go(index + 1)}
                   />
                 )}

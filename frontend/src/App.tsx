@@ -22,6 +22,7 @@ import Buttons from "@/pages/others/ui-elements/buttons";
 import Images from "@/pages/others/ui-elements/images";
 import Videos from "@/pages/others/ui-elements/videos";
 import CartPage from "@/pages/shop/cart/page";
+import CatalogPage from "@/pages/shop/catalog/page";
 import ComparePage from "@/pages/shop/compare/page";
 import HomePage from "@/pages/shop/home/page";
 import ProductPage from "@/pages/shop/product/page";
@@ -36,6 +37,8 @@ export default function App() {
       {/* ===== Prodavnica (korisnička strana) ===== */}
       <Route element={<ShopLayout />}>
         <Route index element={<HomePage />} />
+        <Route path="proizvodi" element={<CatalogPage />} />
+        <Route path="kategorija/:categorySlug" element={<CatalogPage />} />
         <Route path="products/:slug" element={<ProductPage />} />
         <Route path="wishlist" element={<WishlistPage />} />
         <Route path="cart" element={<CartPage />} />
