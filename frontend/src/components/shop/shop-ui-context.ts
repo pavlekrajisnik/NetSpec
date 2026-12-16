@@ -1,11 +1,10 @@
+import type { Cart } from "@/types/cart";
 import { createContext, useContext } from "react";
 
 // Zajedničko stanje prodavnice koje treba više komponenti odjednom:
 // korpa, lista želja, poređenje i poruka ("tost") u uglu ekrana.
-// Čuva se u localStorage – kad backend dobije korpu, ovdje će se
-// pozivati API, a komponente se neće mijenjati.
-
-export type CartLine = { slug: string; quantity: number };
+// Korpa je u bazi, vezana za ključ pregledača (kupci nemaju nalog);
+// lista želja i poređenje su u localStorage.
 
 /** Najviše proizvoda u poređenju odjednom. */
 export const COMPARE_LIMIT = 4;
@@ -15,6 +14,8 @@ export const COMPARE_LIMIT = 4;
  * Namjerno kratak, da ga zadovolji i proizvod iz baze i stari (mock) proizvod.
  */
 export type ShopItem = {
+  /** ID proizvoda; korpa na serveru radi sa ID-jem. */
+  id: number;
   slug: string;
   name: string;
   status: string;
@@ -39,12 +40,21 @@ export type ShopUi = {
   /** true kad je uvodni ekran završio → stranica smije pokrenuti svoje animacije. */
   ready: boolean;
 
-  cart: CartLine[];
+  /** Korpa sa servera; null dok se učitava. */
+  cart: Cart | null;
   /** Ukupan broj komada u korpi (za značku u zaglavlju). */
   cartCount: number;
-  addToCart: (product: ShopItem, quantity?: number) => void;
-  setCartQuantity: (slug: string, quantity: number) => void;
-  removeFromCart: (slug: string) => void;
+  /**
+   * Vraća true ako je proizvod dodan.
+   * silent: bez poruke (kad se dodaje više proizvoda odjednom).
+   */
+  addToCart: (
+    product: ShopItem,
+    quantity?: number,
+    options?: { silent?: boolean },
+  ) => Promise<boolean>;
+  setCartQuantity: (productId: number, quantity: number) => void;
+  removeFromCart: (productId: number) => Promise<boolean>;
   clearCart: () => void;
 
   wishlist: string[];

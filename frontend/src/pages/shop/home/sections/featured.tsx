@@ -50,6 +50,7 @@ export function Featured() {
   const wished = wishlist.includes(product.slug);
 
   const item = {
+    id: product.id,
     slug: product.slug,
     name: product.name,
     status: product.status,

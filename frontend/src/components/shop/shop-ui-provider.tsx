@@ -1,10 +1,13 @@
+import { CART_MAX_QUANTITY } from "@/data/site";
 import { usePersistentState } from "@/hooks/use-persistent-state";
+import { ApiError } from "@/lib/api";
+import { cartApi } from "@/lib/cart-api";
+import type { Cart } from "@/types/cart";
 import { cn } from "@/utils";
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import {
   COMPARE_LIMIT,
-  type CartLine,
   type CompareLine,
   type NotifyOptions,
   type ShopItem,
@@ -35,20 +38,6 @@ function sanitizeSlugs(raw: unknown): string[] {
   return [...new Set(slugs)];
 }
 
-function sanitizeCart(raw: unknown): CartLine[] {
-  if (!Array.isArray(raw)) return [];
-  const lines: CartLine[] = [];
-  for (const item of raw) {
-    const slug = (item as CartLine | null)?.slug;
-    const quantity = Math.floor(Number((item as CartLine | null)?.quantity));
-    const valid = typeof slug === "string" && slug.length > 0;
-    if (valid && quantity >= 1 && !lines.some((line) => line.slug === slug)) {
-      lines.push({ slug, quantity: Math.min(quantity, 99) });
-    }
-  }
-  return lines;
-}
-
 /** Poređenje: svi moraju biti iz kategorije prvog proizvoda. */
 function sanitizeCompare(raw: unknown): CompareLine[] {
   if (!Array.isArray(raw)) return [];
@@ -75,8 +64,59 @@ function sanitizeCompare(raw: unknown): CompareLine[] {
     .slice(0, COMPARE_LIMIT);
 }
 
+// ---------- Korpa: pomoćne funkcije ----------
+
+/** Prazna korpa (prazna korpa ne prikazuje obračun, pa iznosi nisu bitni). */
+function emptyCart(): Cart {
+  return {
+    items: [],
+    itemCount: 0,
+    subtotal: 0,
+    shippingCost: 0,
+    total: 0,
+    freeShippingThreshold: 0,
+    maxQuantity: CART_MAX_QUANTITY,
+    hasUnavailableItems: false,
+  };
+}
+
+function countItems(items: Cart["items"]) {
+  return items.reduce((sum, item) => sum + item.quantity, 0);
+}
+
+/** Poruka greške sa servera ili opšta poruka kad server ne odgovara. */
+function errorMessage(error: unknown) {
+  if (error instanceof ApiError) return error.message;
+  return "Server nije dostupan. Pokušajte ponovo.";
+}
+
 export function ShopUiProvider({ ready, children }: ShopUiProviderProps) {
-  const [cart, setCart] = usePersistentState("netspec_cart", sanitizeCart);
+  // Korpa sa servera (vezana za ključ ovog pregledača); null dok se učitava
+  const [cart, setCart] = useState<Cart | null>(null);
+
+  // Izmjene korpe idu serveru jedna za drugom (red čekanja), da odgovori
+  // ne stignu pomiješanim redoslijedom. Odgovor se prikazuje tek kad
+  // stigne i posljednji – do tada ekran pokazuje "optimistično" stanje.
+  const cartQueue = useRef<Promise<unknown>>(Promise.resolve());
+  const pendingChanges = useRef(0);
+
+  useEffect(() => {
+    let cancelled = false;
+    cartApi
+      .get()
+      .then((next) => {
+        if (!cancelled) setCart(next);
+      })
+      .catch(() => {
+        // Korpa ostaje prazna; sljedeća izmjena će je ponovo učitati
+        if (!cancelled) setCart(emptyCart());
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   const [wishlist, setWishlist] = usePersistentState(
     "netspec_wishlist",
     sanitizeSlugs,
@@ -101,44 +141,88 @@ export function ShopUiProvider({ ready, children }: ShopUiProviderProps) {
 
   // ---------- Korpa ----------
 
-  function addToCart(product: ShopItem, quantity = 1) {
+  /** Odmah izmijeni prikaz, prije odgovora servera. */
+  function updateLocalCart(change: (current: Cart) => Cart) {
+    setCart((current) => (current ? change(current) : current));
+  }
+
+  /** Šalje izmjenu u red; vraća true ako je server prihvatio. */
+  function runCartChange(request: () => Promise<Cart>): Promise<boolean> {
+    pendingChanges.current += 1;
+
+    const run = cartQueue.current.then(request).then(
+      (next) => {
+        pendingChanges.current -= 1;
+        if (pendingChanges.current === 0) {
+          setCart(next);
+        }
+        return true;
+      },
+      async (error: unknown) => {
+        pendingChanges.current -= 1;
+        notify("Korpa nije izmijenjena", errorMessage(error), {
+          tone: "error",
+        });
+        // Optimistični prikaz je možda pogrešan → vrati stanje sa servera
+        const fresh = await cartApi.get().catch(() => null);
+        if (fresh && pendingChanges.current === 0) {
+          setCart(fresh);
+        }
+        return false;
+      },
+    );
+
+    cartQueue.current = run;
+    return run;
+  }
+
+  async function addToCart(
+    product: ShopItem,
+    quantity = 1,
+    options?: { silent?: boolean },
+  ) {
     if (product.status !== "ACTIVE") {
       notify("Proizvod trenutno nije dostupan", product.name, {
         tone: "error",
       });
-      return;
+      return false;
     }
-    const existing = cart.find((line) => line.slug === product.slug);
-    setCart(
-      existing
-        ? cart.map((line) =>
-            line.slug === product.slug
-              ? { ...line, quantity: Math.min(line.quantity + quantity, 99) }
-              : line,
-          )
-        : [...cart, { slug: product.slug, quantity }],
-    );
-    notify("Dodano u korpu", `${quantity} × ${product.name}`, {
-      to: "/cart",
-      toLabel: "Pogledaj korpu",
+
+    const added = await runCartChange(() => cartApi.add(product.id, quantity));
+    if (added && !options?.silent) {
+      notify("Dodano u korpu", `${quantity} × ${product.name}`, {
+        to: "/cart",
+        toLabel: "Pogledaj korpu",
+      });
+    }
+    return added;
+  }
+
+  function setCartQuantity(productId: number, quantity: number) {
+    updateLocalCart((current) => {
+      const items = current.items.map((item) =>
+        item.productId === productId
+          ? { ...item, quantity, lineTotal: item.unitPrice * quantity }
+          : item,
+      );
+      return { ...current, items, itemCount: countItems(items) };
     });
+    void runCartChange(() => cartApi.setQuantity(productId, quantity));
   }
 
-  function setCartQuantity(slug: string, quantity: number) {
-    const next = Math.max(1, Math.min(99, Math.floor(quantity)));
-    setCart(
-      cart.map((line) =>
-        line.slug === slug ? { ...line, quantity: next } : line,
-      ),
-    );
-  }
-
-  function removeFromCart(slug: string) {
-    setCart(cart.filter((line) => line.slug !== slug));
+  function removeFromCart(productId: number) {
+    updateLocalCart((current) => {
+      const items = current.items.filter(
+        (item) => item.productId !== productId,
+      );
+      return { ...current, items, itemCount: countItems(items) };
+    });
+    return runCartChange(() => cartApi.remove(productId));
   }
 
   function clearCart() {
-    setCart([]);
+    updateLocalCart(() => emptyCart());
+    void runCartChange(cartApi.clear);
   }
 
   // ---------- Lista želja ----------
@@ -218,7 +302,7 @@ export function ShopUiProvider({ ready, children }: ShopUiProviderProps) {
   const value: ShopUi = {
     ready,
     cart,
-    cartCount: cart.reduce((sum, line) => sum + line.quantity, 0),
+    cartCount: cart?.itemCount ?? 0,
     addToCart,
     setCartQuantity,
     removeFromCart,

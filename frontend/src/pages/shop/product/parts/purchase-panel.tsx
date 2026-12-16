@@ -5,7 +5,7 @@ import { ShopBadge } from "@/components/shop/ui/badge";
 import { ShopButton } from "@/components/shop/ui/button";
 import { Icon } from "@/components/shop/ui/icon";
 import { Quantity } from "@/components/shop/ui/quantity";
-import { purchasePerks } from "@/data/site";
+import { CART_MAX_QUANTITY, purchasePerks } from "@/data/site";
 import { formatPrice } from "@/lib/format";
 import { formatSpecValue } from "@/lib/spec";
 import type { ShopProductDetail } from "@/types/shop";
@@ -40,6 +40,7 @@ export function PurchasePanel({
   const features = product.specValues.slice(0, 4);
 
   const item = {
+    id: product.id,
     slug: product.slug,
     name: product.name,
     status: product.status,
@@ -160,7 +161,11 @@ export function PurchasePanel({
 
       <Reveal delay={360}>
         <div ref={buyRowRef} className="flex gap-3 lg:gap-6">
-          <Quantity value={quantity} onChange={onQuantityChange} />
+          <Quantity
+            value={quantity}
+            onChange={onQuantityChange}
+            max={CART_MAX_QUANTITY}
+          />
           <ShopButton
             variant="secondary"
             block

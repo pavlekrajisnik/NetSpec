@@ -32,8 +32,12 @@ export async function apiRequest<T>(
   path: string,
   method: HttpMethod = "GET",
   body?: unknown,
+  extraHeaders?: Record<string, string>,
 ): Promise<T> {
-  const headers: Record<string, string> = { Accept: "application/json" };
+  const headers: Record<string, string> = {
+    Accept: "application/json",
+    ...extraHeaders,
+  };
 
   if (body !== undefined) {
     headers["Content-Type"] = "application/json";

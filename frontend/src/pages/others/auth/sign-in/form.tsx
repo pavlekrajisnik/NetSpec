@@ -25,9 +25,14 @@ export default function SignInFormFields() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  // Stranica koju je korisnik htio otvoriti prije nego ga je ProtectedRoute vratio na prijavu
-  const from = (location.state as { from?: { pathname: string } } | null)?.from
-    ?.pathname;
+  // Stranica koju je korisnik htio otvoriti prije prijave (ProtectedRoute ili
+  // "Dodaj u korpu" kao gost); search čuva i filtere kataloga iz adrese
+  const fromLocation = (
+    location.state as { from?: { pathname: string; search?: string } } | null
+  )?.from;
+  const from = fromLocation
+    ? fromLocation.pathname + (fromLocation.search ?? "")
+    : undefined;
 
   const {
     register,

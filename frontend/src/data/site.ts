@@ -157,9 +157,10 @@ export const purchasePerks = [
 
 // ---------- Korpa ----------
 
-/** Narudžbe od ovog iznosa imaju besplatnu dostavu. */
-export const FREE_SHIPPING_FROM = 100;
-export const SHIPPING_PRICE = 5;
+// Obračun (dostava, ukupno) računa server – vidi Services/CartPricing.cs.
+
+/** Najviše komada istog proizvoda u korpi (= CartPricing.MaxQuantity). */
+export const CART_MAX_QUANTITY = 10;
 
 // ---------- Navigacija i podnožje ----------
 

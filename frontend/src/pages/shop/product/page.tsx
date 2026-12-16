@@ -120,6 +120,7 @@ export default function ProductPage() {
   const available = product.status === "ACTIVE";
 
   const item = {
+    id: product.id,
     slug: product.slug,
     name: product.name,
     status: product.status,

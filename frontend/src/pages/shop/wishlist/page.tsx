@@ -23,6 +23,7 @@ export default function WishlistPage() {
 
   /** Korpi, željama i poređenju treba samo ovoliko podataka. */
   const asItem = (product: (typeof items)[number]) => ({
+    id: product.id,
     slug: product.slug,
     name: product.name,
     status: product.status,
@@ -30,9 +31,17 @@ export default function WishlistPage() {
     categoryName: product.categoryName,
   });
 
-  function addAllToCart() {
-    available.forEach((product) => addToCart(asItem(product)));
-    notify("Dodano u korpu", `${available.length} × proizvod iz liste želja`, {
+  async function addAllToCart() {
+    // Bez pojedinačnih poruka; na kraju jedna zbirna
+    const results = await Promise.all(
+      available.map((product) =>
+        addToCart(asItem(product), 1, { silent: true }),
+      ),
+    );
+    const added = results.filter(Boolean).length;
+    if (added === 0) return;
+
+    notify("Dodano u korpu", `${added} × proizvod iz liste želja`, {
       to: "/cart",
       toLabel: "Pogledaj korpu",
     });

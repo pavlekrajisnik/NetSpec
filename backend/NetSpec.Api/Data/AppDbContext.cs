@@ -12,6 +12,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<Product> Products => Set<Product>();
     public DbSet<ProductSpecValue> ProductSpecValues => Set<ProductSpecValue>();
     public DbSet<ProductImage> ProductImages => Set<ProductImage>();
+    public DbSet<CartItem> CartItems => Set<CartItem>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -126,6 +127,23 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             // Brisanjem proizvoda brišu se i redovi njegovih slika
             image.HasOne(i => i.Product)
                 .WithMany(p => p.Images)
+                .HasForeignKey(i => i.ProductId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<CartItem>(item =>
+        {
+            item.Property(i => i.CartToken).HasMaxLength(36);
+
+            // Jedan proizvod je samo jednom u korpi; ponovno dodavanje povećava količinu
+            item.HasIndex(i => new { i.CartToken, i.ProductId }).IsUnique();
+
+            item.ToTable(table => table.HasCheckConstraint(
+                "CK_CartItems_Quantity", "`Quantity` >= 1"));
+
+            // Brisanjem proizvoda nestaju i njegove stavke u korpama
+            item.HasOne(i => i.Product)
+                .WithMany()
                 .HasForeignKey(i => i.ProductId)
                 .OnDelete(DeleteBehavior.Cascade);
         });

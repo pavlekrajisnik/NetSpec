@@ -27,6 +27,7 @@ export function CatalogCard({ product, className }: CatalogCardProps) {
 
   // Korpa, želje i poređenje traže samo ovih nekoliko podataka
   const item = {
+    id: product.id,
     slug: product.slug,
     name: product.name,
     status: product.status,
@@ -36,8 +37,9 @@ export function CatalogCard({ product, className }: CatalogCardProps) {
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  function handleAdd() {
-    addToCart(item);
+  async function handleAdd() {
+    // Oznaka "dodano" samo ako je server zaista dodao proizvod
+    if (!(await addToCart(item))) return;
     setAdded(true);
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setAdded(false), 1800);

@@ -124,7 +124,13 @@ export default function ComparePage() {
   );
 
   /** Poređenju i korpi treba samo ovoliko podataka o proizvodu. */
-  const asItem = (product: { slug: string; name: string; status: string }) => ({
+  const asItem = (product: {
+    id: number;
+    slug: string;
+    name: string;
+    status: string;
+  }) => ({
+    id: product.id,
     slug: product.slug,
     name: product.name,
     status: product.status,
